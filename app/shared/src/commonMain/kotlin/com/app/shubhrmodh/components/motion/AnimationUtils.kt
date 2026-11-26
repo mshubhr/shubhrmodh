@@ -1,7 +1,7 @@
 package com.app.shubhrmodh.components.motion
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -9,42 +9,24 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
-
-@Composable
-fun animateColorFast(
-    targetColor: Color,
-    durationMs: Int = 180
-): State<Color> {
-    return animateColorAsState(
-        targetValue = targetColor,
-        animationSpec = tween(durationMillis = durationMs),
-        label = "ColorAnimation"
-    )
-}
+import androidx.compose.ui.unit.dp
 
 fun Modifier.hoverScale(
-    isHovered: Boolean,
-    scale: Float = 1.025f,
-    reduceMotion: Boolean = false
+    isHovered: Boolean, scale: Float = 1.025f, reduceMotion: Boolean = false
 ): Modifier = composed {
     val animatedScale by animateFloatAsState(
-        targetValue = if (isHovered && !reduceMotion) scale else 1.0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "HoverScaleAnimation"
+        targetValue = if (isHovered && !reduceMotion) scale else 1.0f, animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow
+        ), label = "HoverScaleAnimation"
     )
     this.graphicsLayer {
         scaleX = animatedScale
@@ -53,8 +35,7 @@ fun Modifier.hoverScale(
 }
 
 fun Modifier.pressScale(
-    interactionSource: InteractionSource,
-    scale: Float = 0.96f
+    interactionSource: InteractionSource, scale: Float = 0.96f
 ): Modifier = composed {
     var isPressed by remember { mutableStateOf(false) }
 
@@ -68,12 +49,9 @@ fun Modifier.pressScale(
     }
 
     val animatedScale by animateFloatAsState(
-        targetValue = if (isPressed) scale else 1.0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = Spring.StiffnessHigh
-        ),
-        label = "PressScaleAnimation"
+        targetValue = if (isPressed) scale else 1.0f, animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessHigh
+        ), label = "PressScaleAnimation"
     )
     this.graphicsLayer {
         scaleX = animatedScale
@@ -86,12 +64,10 @@ fun createAnimatedGreenMatrix(progress: Float): ColorFilter? {
 
     val p = progress.coerceIn(0f, 1f)
 
-    // Blend identity -> GreenAccent (0x3D, 0xDC, 0x84)
     val targetR = 0.2392f / 3f
     val targetG = 0.8627f / 3f
     val targetB = 0.5176f / 3f
 
-    // Standard identity channels
     val rR = (1f - p) * (1f / 3f) + p * targetR
     val rG = (1f - p) * (1f / 3f) + p * targetG
     val rB = (1f - p) * (1f / 3f) + p * targetB
@@ -99,11 +75,58 @@ fun createAnimatedGreenMatrix(progress: Float): ColorFilter? {
     return ColorFilter.colorMatrix(
         ColorMatrix(
             floatArrayOf(
-                rR, rR, rR, 0f, 0f,
-                rG, rG, rG, 0f, 0f,
-                rB, rB, rB, 0f, 0f,
-                0f, 0f, 0f, 1f, 0f
+                rR, rR, rR, 0f, 0f, rG, rG, rG, 0f, 0f, rB, rB, rB, 0f, 0f, 0f, 0f, 0f, 1f, 0f
             )
         )
     )
+}
+
+@Composable
+fun rememberFloatingOffset(
+    reduceMotion: Boolean = false, maxOffsetDp: Float = 6f
+): androidx.compose.ui.unit.Dp {
+    if (reduceMotion) return 0.dp
+
+    val infiniteTransition =
+        androidx.compose.animation.core.rememberInfiniteTransition(label = "FloatingTransition")
+    val rawPhase by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 2f * kotlin.math.PI.toFloat(),
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = tween(
+                durationMillis = 4500, easing = androidx.compose.animation.core.LinearEasing
+            ), repeatMode = androidx.compose.animation.core.RepeatMode.Restart
+        ),
+        label = "FloatingPhase"
+    )
+
+    val offsetY = (kotlin.math.sin(rawPhase.toDouble()).toFloat() * maxOffsetDp)
+    return offsetY.dp
+}
+
+data class ParallaxOffset(
+    val targetX: Float = 0f, val targetY: Float = 0f
+)
+
+@Composable
+fun rememberAnimatedParallax(
+    targetOffset: ParallaxOffset,
+    reduceMotion: Boolean = false,
+    maxShiftX: Float = 16f,
+    maxShiftY: Float = 10f
+): androidx.compose.ui.geometry.Offset {
+    if (reduceMotion) return androidx.compose.ui.geometry.Offset.Zero
+
+    val animX by animateFloatAsState(
+        targetValue = targetOffset.targetX * maxShiftX, animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow
+        ), label = "ParallaxX"
+    )
+    val animY by animateFloatAsState(
+        targetValue = targetOffset.targetY * maxShiftY, animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow
+        ), label = "ParallaxY"
+    )
+
+    return androidx.compose.ui.geometry.Offset(animX, animY)
 }
