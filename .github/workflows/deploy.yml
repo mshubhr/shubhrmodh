@@ -1,7 +1,10 @@
-name: Deploy Portfolio WebApp
+name: CI / CD Pipeline
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
   workflow_dispatch:
@@ -16,7 +19,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Run Unit Tests (:app:shared:check)
+        run: ./gradlew :app:shared:check --no-daemon
+
+      - name: Run Static Analysis & Lint Checks
+        run: ./gradlew lintDebug --no-daemon
+
+      - name: Build Android App (:app:androidApp:assembleDebug)
+        run: ./gradlew :app:androidApp:assembleDebug --no-daemon
+
   build-and-deploy:
+    needs: validate-and-test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -42,3 +70,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        if: github.event_name != 'pull_request'

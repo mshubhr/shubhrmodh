@@ -1,74 +1,77 @@
-package com.app.shubhrmodh.ai
+package com.app.shubhrmodh.assistant
 
 import com.app.shubhrmodh.data.PortfolioRepository
 
-data class AiChatMessage(
+data class AssistantChatMessage(
     val id: String,
-    val sender: AiSender,
+    val sender: AssistantSender,
     val text: String,
     val timestampMs: Long = 0,
     val actionLabel: String? = null,
-    val actionTarget: AiActionTarget? = null
+    val actionTarget: AssistantActionTarget? = null
 )
 
-enum class AiSender {
+enum class AssistantSender {
     User, Assistant
 }
 
-enum class AiActionTarget {
+enum class AssistantActionTarget {
     Projects, Experience, Skills, Contact
 }
 
-object PortfolioAiEngine {
+/**
+ * Interactive rule-based assistant engine for querying portfolio information locally.
+ */
+object PortfolioAssistantEngine {
     private val contact = PortfolioRepository.contact
     private val projects = PortfolioRepository.projects
     private val experiences = PortfolioRepository.experiences
     private val skillCategories = PortfolioRepository.skillCategories
 
-    fun getInitialGreeting(): AiChatMessage {
-        return AiChatMessage(
+    fun getInitialGreeting(): AssistantChatMessage {
+        return AssistantChatMessage(
             id = "greeting",
-            sender = AiSender.Assistant,
-            text = "Hi! I'm Shubhr's AI Assistant. I can answer questions about his experience, technical stack, projects, education, or contact details. What would you like to know?"
+            sender = AssistantSender.Assistant,
+            text = "Hi! I'm Shubhr's Portfolio Assistant — an interactive rule-based guide to help you explore his experience, technical stack, projects, education, and contact details. What would you like to know?"
         )
     }
 
-    fun generateResponse(userPrompt: String): AiChatMessage {
+    fun generateResponse(userPrompt: String): AssistantChatMessage {
         val query = userPrompt.trim().lowercase()
 
         val (responseText, actionLabel, actionTarget) = when {
             query.contains("experience") || query.contains("job") || query.contains("work") || query.contains("company") || query.contains("career") || query.contains("history") -> {
                 val expSummary = experiences.joinToString("\n• ") { "${it.role} at ${it.company} (${it.period})" }
                 Triple(
-                    "Shubhr has over 3 years of Android and Kotlin development experience:\n\n• $expSummary\n\nHe specializes in building high-performance mobile apps using Jetpack Compose, Kotlin Multiplatform, and Clean Architecture.",
+                    "Shubhr has 2+ years of hands-on Android and Kotlin development experience:\n\n• $expSummary\n\nHe specializes in building high-performance mobile apps using Jetpack Compose, Kotlin Multiplatform, and Clean Architecture.",
                     "View Full Experience →",
-                    AiActionTarget.Experience
+                    AssistantActionTarget.Experience
                 )
             }
 
             query.contains("project") || query.contains("fieldsync") || query.contains("shopflow") || query.contains("app") || query.contains("built") -> {
                 val projectNames = projects.joinToString(", ") { it.name }
                 Triple(
-                    "Shubhr has authored several production and open-source projects including: $projectNames.\n\nKey highlights:\n• FieldSync: Offline-first Kotlin Multiplatform field ops suite with custom sync engine.\n• ShopFlow: E-commerce reference application showcasing Navigation 3 & MVI architecture.",
+                    "Shubhr has developed several featured mobile and backend projects including: $projectNames.\n\nKey highlights:\n• FieldSync: Offline-first Kotlin Multiplatform field ops suite with shared KMP data layer and Ktor synchronization engine.\n• ShopFlow: Modern e-commerce reference application powered by Jetpack Compose, Navigation 3, Room DB offline caching, and Ktor REST backend.",
                     "Explore Projects →",
-                    AiActionTarget.Projects
+                    AssistantActionTarget.Projects
                 )
             }
 
             query.contains("skill") || query.contains("tech") || query.contains("stack") || query.contains("kotlin") || query.contains("compose") || query.contains("architecture") || query.contains("language") -> {
                 val topSkills = skillCategories.flatMap { it.skills }.take(8).joinToString(", ")
                 Triple(
-                    "Shubhr's core technical stack includes:\n\n• Top Skills: $topSkills\n• Languages & Core: Kotlin, Java, Coroutines, Flow, SQL\n• UI Frameworks: Jetpack Compose, Compose Multiplatform, Material 3\n• Architecture: MVVM, MVI, Clean Architecture, Dependency Injection\n• Networking & DB: Ktor, Room, SQLite, Retrofit\n• Specialized: On-device ML (LiteRT/ML Kit), Media3/ExoPlayer, Performance Profiling",
+                    "Shubhr's core technical stack includes:\n\n• Top Skills: $topSkills\n• Languages & Core: Kotlin, Java, Coroutines, Flow, SQL\n• UI Frameworks: Jetpack Compose, Compose Multiplatform, Material 3\n• Architecture & DB: MVVM, Clean Architecture, Navigation 3, Room DB, SQLDelight\n• Networking & Server: Ktor Client/Server, RESTful APIs, Retrofit\n• Specialized: ExoPlayer Media3, LiteRT/ML Kit, Performance Profiling",
                     "View Skills Matrix →",
-                    AiActionTarget.Skills
+                    AssistantActionTarget.Skills
                 )
             }
 
             query.contains("contact") || query.contains("email") || query.contains("reach") || query.contains("hire") || query.contains("interview") || query.contains("recruiter") || query.contains("phone") -> {
                 Triple(
-                    "You can reach Shubhr directly via:\n\n• Email: ${contact.email}\n• Location: ${contact.location}\n• Status: ${contact.headline}\n\nHe is available for full-time Senior Android and Kotlin Multiplatform engineering roles.",
+                    "You can reach Shubhr directly via:\n\n• Email: ${contact.email}\n• Location: ${contact.location}\n• Status: ${contact.headline}\n\nHe is available for full-time Android and Kotlin Multiplatform engineering roles.",
                     "Get in Touch →",
-                    AiActionTarget.Contact
+                    AssistantActionTarget.Contact
                 )
             }
 
@@ -77,7 +80,7 @@ object PortfolioAiEngine {
                 Triple(
                     "Shubhr holds a ${edu.degree} from ${edu.institution} (${edu.period}) with a CGPA of ${edu.cgpa}.",
                     "View About & Education →",
-                    AiActionTarget.Contact
+                    AssistantActionTarget.Contact
                 )
             }
 
@@ -87,30 +90,30 @@ object PortfolioAiEngine {
                 Triple(
                     "One of Shubhr's key achievements is being an $desc — placing in the top teams out of 2000+ participating engineering teams nationwide.",
                     "View Achievements →",
-                    AiActionTarget.Experience
+                    AssistantActionTarget.Experience
                 )
             }
 
             query.contains("who") || query.contains("about") || query.contains("shubhr") || query.contains("bio") -> {
                 Triple(
-                    "Shubhr Modh is a Senior Android & Kotlin Multiplatform Engineer focused on building fast, scalable mobile applications with thoughtful user experiences and solid engineering foundations.",
+                    "Shubhr Modh is an Android & Kotlin Multiplatform Developer focused on building fast, scalable mobile applications with thoughtful user experiences and solid engineering foundations.",
                     "Explore Work →",
-                    AiActionTarget.Projects
+                    AssistantActionTarget.Projects
                 )
             }
 
             else -> {
                 Triple(
-                    "Shubhr Modh is an experienced Android & KMP Engineer skilled in Kotlin, Jetpack Compose, Navigation 3, and Clean Architecture. Feel free to ask about his experience, skills, projects, or contact details!",
+                    "Shubhr Modh is an Android & KMP Developer skilled in Kotlin, Jetpack Compose, Navigation 3, and Clean Architecture. Feel free to ask about his experience, skills, projects, or contact details!",
                     "Explore Portfolio →",
-                    AiActionTarget.Projects
+                    AssistantActionTarget.Projects
                 )
             }
         }
 
-        return AiChatMessage(
+        return AssistantChatMessage(
             id = "msg_${userPrompt.hashCode()}",
-            sender = AiSender.Assistant,
+            sender = AssistantSender.Assistant,
             text = responseText,
             timestampMs = 0L,
             actionLabel = actionLabel,

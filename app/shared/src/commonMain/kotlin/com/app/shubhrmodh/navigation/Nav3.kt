@@ -1,6 +1,7 @@
 package com.app.shubhrmodh.navigation
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -61,6 +62,10 @@ sealed interface NavKey {
     }
 }
 
+/**
+ * Custom Navigation 3-inspired type-safe backstack manager supporting singleTop, pop operations,
+ * and deterministic root resets.
+ */
 class Nav3BackStack(
     initial: NavKey = NavKey.WebPortfolio
 ) {
@@ -72,10 +77,11 @@ class Nav3BackStack(
     val canGoBack: Boolean
         get() = stack.size > 1
 
-    fun navigateTo(key: NavKey) {
-        if (stack.lastOrNull() != key) {
-            stack.add(key)
+    fun navigateTo(key: NavKey, singleTop: Boolean = true) {
+        if (singleTop && stack.lastOrNull() == key) {
+            return
         }
+        stack.add(key)
     }
 
     fun pop(): Boolean {
@@ -86,6 +92,13 @@ class Nav3BackStack(
         return false
     }
 
+    fun replaceTop(key: NavKey) {
+        if (stack.isNotEmpty()) {
+            stack.removeAt(stack.size - 1)
+        }
+        stack.add(key)
+    }
+
     fun popToPortfolio() {
         stack.clear()
         stack.add(NavKey.WebPortfolio)
@@ -93,11 +106,7 @@ class Nav3BackStack(
 
     fun popToHome() {
         stack.clear()
-        if (stack.contains(NavKey.WebPortfolio)) {
-            stack.add(NavKey.Home)
-        } else {
-            stack.add(NavKey.Home)
-        }
+        stack.add(NavKey.Home)
     }
 
     fun removeEntry(key: NavKey) {
@@ -121,18 +130,19 @@ fun NavDisplay(
     AnimatedContent(
         targetState = backStack.current,
         transitionSpec = {
+            val easing = FastOutSlowInEasing
             if (targetState == NavKey.WebPortfolio) {
-                (fadeIn(animationSpec = tween(220)) + scaleIn(initialScale = 0.95f, animationSpec = tween(220)))
-                    .togetherWith(fadeOut(animationSpec = tween(180)) + scaleOut(targetScale = 1.05f, animationSpec = tween(180)))
+                (fadeIn(animationSpec = tween(250, easing = easing)) + scaleIn(initialScale = 0.96f, animationSpec = tween(250, easing = easing)))
+                    .togetherWith(fadeOut(animationSpec = tween(200, easing = easing)) + scaleOut(targetScale = 1.04f, animationSpec = tween(200, easing = easing)))
             } else if (targetState == NavKey.Home) {
-                (fadeIn(animationSpec = tween(220)) + scaleIn(initialScale = 0.92f, animationSpec = tween(220)))
-                    .togetherWith(fadeOut(animationSpec = tween(180)) + scaleOut(targetScale = 1.05f, animationSpec = tween(180)))
+                (fadeIn(animationSpec = tween(250, easing = easing)) + scaleIn(initialScale = 0.94f, animationSpec = tween(250, easing = easing)))
+                    .togetherWith(fadeOut(animationSpec = tween(200, easing = easing)) + scaleOut(targetScale = 1.04f, animationSpec = tween(200, easing = easing)))
             } else if (initialState == NavKey.Home || initialState == NavKey.WebPortfolio) {
-                (fadeIn(animationSpec = tween(260)) + scaleIn(initialScale = 1.05f, animationSpec = tween(260)))
-                    .togetherWith(fadeOut(animationSpec = tween(200)) + scaleOut(targetScale = 0.95f, animationSpec = tween(200)))
+                (fadeIn(animationSpec = tween(280, easing = easing)) + scaleIn(initialScale = 1.04f, animationSpec = tween(280, easing = easing)))
+                    .togetherWith(fadeOut(animationSpec = tween(220, easing = easing)) + scaleOut(targetScale = 0.96f, animationSpec = tween(220, easing = easing)))
             } else {
-                (slideInHorizontally(initialOffsetX = { it }, animationSpec = tween(240)) + fadeIn(animationSpec = tween(240)))
-                    .togetherWith(slideOutHorizontally(targetOffsetX = { -it / 3 }, animationSpec = tween(240)) + fadeOut(animationSpec = tween(200)))
+                (slideInHorizontally(initialOffsetX = { it / 2 }, animationSpec = tween(260, easing = easing)) + fadeIn(animationSpec = tween(260, easing = easing)))
+                    .togetherWith(slideOutHorizontally(targetOffsetX = { -it / 4 }, animationSpec = tween(260, easing = easing)) + fadeOut(animationSpec = tween(200, easing = easing)))
             }
         },
         modifier = modifier.fillMaxSize(),

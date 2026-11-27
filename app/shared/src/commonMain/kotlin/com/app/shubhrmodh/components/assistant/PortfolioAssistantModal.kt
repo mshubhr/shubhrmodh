@@ -1,4 +1,4 @@
-package com.app.shubhrmodh.components.ai
+package com.app.shubhrmodh.components.assistant
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,10 +14,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -32,7 +30,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -50,10 +47,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.app.shubhrmodh.ai.AiActionTarget
-import com.app.shubhrmodh.ai.AiChatMessage
-import com.app.shubhrmodh.ai.AiSender
-import com.app.shubhrmodh.ai.PortfolioAiEngine
+import com.app.shubhrmodh.assistant.AssistantActionTarget
+import com.app.shubhrmodh.assistant.AssistantChatMessage
+import com.app.shubhrmodh.assistant.AssistantSender
+import com.app.shubhrmodh.assistant.PortfolioAssistantEngine
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.theme.AndroidBorderDark
 import com.app.shubhrmodh.theme.AndroidCardDark
@@ -67,12 +64,12 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PortfolioAiModal(
-    onActionSelected: (AiActionTarget) -> Unit,
+fun PortfolioAssistantModal(
+    onActionSelected: (AssistantActionTarget) -> Unit,
     onDismiss: () -> Unit
 ) {
     val messages = remember {
-        mutableStateListOf(PortfolioAiEngine.getInitialGreeting())
+        mutableStateListOf(PortfolioAssistantEngine.getInitialGreeting())
     }
     var inputText by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
@@ -90,16 +87,16 @@ fun PortfolioAiModal(
         if (prompt.isBlank()) return
 
         messages.add(
-            AiChatMessage(
+            AssistantChatMessage(
                 id = "user_${messages.size}",
-                sender = AiSender.User,
+                sender = AssistantSender.User,
                 text = prompt
             )
         )
         inputText = ""
 
-        val aiResponse = PortfolioAiEngine.generateResponse(prompt)
-        messages.add(aiResponse)
+        val response = PortfolioAssistantEngine.generateResponse(prompt)
+        messages.add(response)
 
         scope.launch {
             listState.animateScrollToItem(messages.size - 1)
@@ -164,7 +161,7 @@ fun PortfolioAiModal(
 
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "Shubhr AI Assistant",
+                                text = "Portfolio Assistant",
                                 color = AndroidTextWhite,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
@@ -180,7 +177,7 @@ fun PortfolioAiModal(
                                         .background(AndroidGreenAccent)
                                 )
                                 Text(
-                                    text = "Online • On-device KMP AI",
+                                    text = "Interactive Demo • Rule-based Assistant",
                                     color = AndroidGreenAccent,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium
@@ -250,7 +247,7 @@ fun PortfolioAiModal(
                     contentPadding = PaddingValues(vertical = 4.dp)
                 ) {
                     items(messages, key = { it.id }) { msg ->
-                        AiChatMessageBubble(
+                        AssistantChatMessageBubble(
                             message = msg,
                             onActionClick = { target ->
                                 onActionSelected(target)
@@ -288,7 +285,7 @@ fun PortfolioAiModal(
                             Box {
                                 if (inputText.isEmpty()) {
                                     Text(
-                                        text = "Ask anything about Shubhr's work...",
+                                        text = "Ask about Shubhr's experience, projects, or stack...",
                                         color = AndroidSoftGrey,
                                         fontSize = 14.sp
                                     )
@@ -327,11 +324,11 @@ fun PortfolioAiModal(
 }
 
 @Composable
-private fun AiChatMessageBubble(
-    message: AiChatMessage,
-    onActionClick: (AiActionTarget) -> Unit
+private fun AssistantChatMessageBubble(
+    message: AssistantChatMessage,
+    onActionClick: (AssistantActionTarget) -> Unit
 ) {
-    val isUser = message.sender == AiSender.User
+    val isUser = message.sender == AssistantSender.User
 
     Row(
         modifier = Modifier.fillMaxWidth(),

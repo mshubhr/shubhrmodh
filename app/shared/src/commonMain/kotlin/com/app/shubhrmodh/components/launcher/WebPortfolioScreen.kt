@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -66,9 +65,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.app.shubhrmodh.ai.AiActionTarget
+import com.app.shubhrmodh.assistant.AssistantActionTarget
 import com.app.shubhrmodh.components.CustomIcons
-import com.app.shubhrmodh.components.ai.PortfolioAiModal
+import com.app.shubhrmodh.components.assistant.PortfolioAssistantModal
 import com.app.shubhrmodh.components.motion.ParallaxOffset
 import com.app.shubhrmodh.components.motion.createAnimatedGreenMatrix
 import com.app.shubhrmodh.components.motion.hoverScale
@@ -89,7 +88,13 @@ import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
 import com.app.shubhrmodh.theme.AndroidSoftGrey
 import com.app.shubhrmodh.theme.AndroidTextWhite
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import shubhrmodh.app.shared.generated.resources.Res
 import shubhrmodh.app.shared.generated.resources.zoro
 
@@ -178,7 +183,7 @@ fun WebPortfolioScreen(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = "Ask AI Assistant ✨",
+                    text = "Ask Assistant ✨",
                     color = AndroidGreenAccent,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
@@ -192,12 +197,12 @@ fun WebPortfolioScreen(
         }
 
         if (showAiModal) {
-            PortfolioAiModal(onActionSelected = { target ->
+            PortfolioAssistantModal(onActionSelected = { target ->
                 when (target) {
-                    AiActionTarget.Projects -> goTo(PortfolioSection.SelectedWork)
-                    AiActionTarget.Experience -> goTo(PortfolioSection.Experience)
-                    AiActionTarget.Skills -> goTo(PortfolioSection.Skills)
-                    AiActionTarget.Contact -> goTo(PortfolioSection.AboutContact)
+                    AssistantActionTarget.Projects -> goTo(PortfolioSection.SelectedWork)
+                    AssistantActionTarget.Experience -> goTo(PortfolioSection.Experience)
+                    AssistantActionTarget.Skills -> goTo(PortfolioSection.Skills)
+                    AssistantActionTarget.Contact -> goTo(PortfolioSection.AboutContact)
                 }
             }, onDismiss = { showAiModal = false })
         }
@@ -319,7 +324,7 @@ private fun PortfolioNav(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = if (compact) "Ask AI" else "Ask AI ✨",
+                        text = if (compact) "Ask Assistant" else "Ask Assistant ✨",
                         color = if (isAiHovered) AndroidGreenAccent else AndroidTextWhite,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
@@ -508,7 +513,7 @@ private fun CompanyConnectModal(
                                 noteText = it
                                 errorMsg = ""
                                 successMsg = ""
-                            }, placeholder = "e.g. Senior Android / KMP Engineer position (Remote)"
+                            }, placeholder = "e.g. Android / KMP Engineer position (Remote)"
                         )
                     }
 
@@ -1222,7 +1227,8 @@ private fun ProjectCard(
                         }
 
                         ProjectAppPreview(
-                            projectName = project.name,
+                            project = project,
+                            isDesktop = true,
                             modifier = Modifier.weight(1f).height(260.dp)
                         )
                     }
@@ -1251,8 +1257,9 @@ private fun ProjectCard(
                         )
 
                         ProjectAppPreview(
-                            projectName = project.name,
-                            modifier = Modifier.fillMaxWidth().height(220.dp)
+                            project = project,
+                            isDesktop = false,
+                            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f)
                         )
 
                         if (project.bullets.isNotEmpty()) {
@@ -1317,20 +1324,39 @@ private fun ProjectCard(
 
 @Composable
 private fun ProjectAppPreview(
-    projectName: String, modifier: Modifier = Modifier
+    project: ProjectItem,
+    modifier: Modifier = Modifier,
+    isDesktop: Boolean = false
 ) {
+    val hoverSource = remember { MutableInteractionSource() }
+    val isHovered by hoverSource.collectIsHoveredAsState()
+
+    val containerModifier = if (isDesktop) {
+        modifier.hoverScale(isHovered, scale = 1.02f)
+    } else {
+        modifier
+    }
+
     Box(
-        modifier = modifier.clip(RoundedCornerShape(12.dp)).background(AndroidCardInner)
-            .border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp)).padding(10.dp),
+        modifier = containerModifier
+            .hoverable(hoverSource)
+            .clip(RoundedCornerShape(12.dp))
+            .background(AndroidCardInner)
+            .border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp))
+            .padding(10.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFF0A0E0C))
                 .border(1.dp, Color(0xFF1E2822), RoundedCornerShape(8.dp))
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().background(Color(0xFF121815))
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF121815))
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -1346,11 +1372,13 @@ private fun ProjectAppPreview(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
-                        modifier = Modifier.size(5.dp).clip(CircleShape)
+                        modifier = Modifier
+                            .size(5.dp)
+                            .clip(CircleShape)
                             .background(AndroidGreenAccent)
                     )
                     Text(
-                        text = projectName,
+                        text = project.name,
                         color = AndroidGreenAccent,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold
@@ -1358,360 +1386,119 @@ private fun ProjectAppPreview(
                 }
             }
 
-            when (projectName) {
-                "ShopFlow" -> ShopFlowPreviewContent()
-                "FieldSync" -> FieldSyncPreviewContent()
-                "VideoApp" -> VideoAppPreviewContent()
-                "Clink" -> ClinkPreviewContent()
-                else -> GenericProjectPreviewContent(projectName)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ShopFlowPreviewContent() {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
-                .background(Color(0xFF18221D)).padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "🔍 Search Products...", color = AndroidSoftGrey, fontSize = 10.sp
-            )
-            Box(
-                modifier = Modifier.clip(RoundedCornerShape(4.dp))
-                    .background(AndroidGreenDarkContainer)
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
-            ) {
-                Text(
-                    text = "🛒 2",
-                    color = AndroidGreenAccent,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold
+            if (project.screenshots.isNotEmpty()) {
+                RealProjectScreenshotsContent(
+                    screenshots = project.screenshots,
+                    projectName = project.name
+                )
+            } else {
+                NoScreenshotPlaceholderContent(
+                    projectName = project.name
                 )
             }
         }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val categories = listOf("All", "Audio", "Wearables")
-            categories.forEachIndexed { idx, cat ->
-                Box(
-                    modifier = Modifier.clip(RoundedCornerShape(4.dp))
-                        .background(if (idx == 1) AndroidGreenDarkContainer else Color(0xFF18201C))
-                        .border(
-                            1.dp,
-                            if (idx == 1) AndroidGreenAccent else Color.Transparent,
-                            RoundedCornerShape(4.dp)
-                        ).padding(horizontal = 8.dp, vertical = 3.dp)
-                ) {
-                    Text(
-                        text = cat,
-                        color = if (idx == 1) AndroidGreenAccent else AndroidSoftGrey,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Column(
-                modifier = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp))
-                    .background(Color(0xFF141C18))
-                    .border(1.dp, AndroidBorderDark, RoundedCornerShape(6.dp)).padding(8.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(4.dp))
-                        .background(Color(0xFF1F2D26)), contentAlignment = Alignment.Center
-                ) {
-                    Text("🎧", fontSize = 20.sp)
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        "Pro Headphones",
-                        color = AndroidTextWhite,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "$199.99",
-                        color = AndroidGreenAccent,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Box(
-                        modifier = Modifier.clip(RoundedCornerShape(3.dp))
-                            .background(AndroidGreenDarkContainer)
-                            .padding(horizontal = 4.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            "ROOM CACHED",
-                            color = AndroidGreenAccent,
-                            fontSize = 7.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-
-            Column(
-                modifier = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp))
-                    .background(Color(0xFF141C18))
-                    .border(1.dp, AndroidBorderDark, RoundedCornerShape(6.dp)).padding(8.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(4.dp))
-                        .background(Color(0xFF1F2D26)), contentAlignment = Alignment.Center
-                ) {
-                    Text("⌚", fontSize = 20.sp)
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        "Smart Watch",
-                        color = AndroidTextWhite,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "$299.99",
-                        color = AndroidGreenAccent,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Box(
-                        modifier = Modifier.clip(RoundedCornerShape(3.dp))
-                            .background(AndroidGreenDarkContainer)
-                            .padding(horizontal = 4.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            "OFFLINE OK",
-                            color = AndroidGreenAccent,
-                            fontSize = 7.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-        }
     }
 }
 
 @Composable
-private fun FieldSyncPreviewContent() {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
+private fun RealProjectScreenshotsContent(
+    screenshots: List<DrawableResource>,
+    projectName: String
+) {
+    if (screenshots.size == 1) {
         Box(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
-                .background(AndroidGreenDarkContainer)
-                .border(1.dp, AndroidGreenAccent, RoundedCornerShape(6.dp)).padding(8.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(AndroidGreenAccent))
-                Text(
-                    text = "KMP Sync Engine • 85% Code Shared",
-                    color = AndroidGreenAccent,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
-                .background(Color(0xFF141C18)).padding(8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    "🤖 Android",
-                    color = AndroidTextWhite,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text("Compose M3", color = AndroidSoftGrey, fontSize = 8.sp)
-            }
-            Text("⟷", color = AndroidGreenAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    "⚡ KMP Core",
-                    color = AndroidGreenAccent,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text("Ktor & SQLDelight", color = AndroidSoftGrey, fontSize = 8.sp)
-            }
-            Text("⟷", color = AndroidGreenAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    "🍎 iOS App",
-                    color = AndroidTextWhite,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text("SwiftUI / KMP", color = AndroidSoftGrey, fontSize = 8.sp)
-            }
-        }
-
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp))
-                    .background(Color(0xFF16201B)).padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Inspection Log #402", color = AndroidTextWhite, fontSize = 9.sp)
-                Text(
-                    "✓ Synced (SQLDelight)",
-                    color = AndroidGreenAccent,
-                    fontSize = 8.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp))
-                    .background(Color(0xFF16201B)).padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Meter Reading #891", color = AndroidTextWhite, fontSize = 9.sp)
-                Text(
-                    "⟳ Syncing (Ktor)...",
-                    color = AndroidSoftGrey,
-                    fontSize = 8.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun VideoAppPreviewContent() {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().height(85.dp).clip(RoundedCornerShape(6.dp))
-                .background(Color(0xFF18241E))
-                .border(1.dp, AndroidBorderDark, RoundedCornerShape(6.dp)),
+            modifier = Modifier.fillMaxSize().padding(6.dp),
             contentAlignment = Alignment.Center
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    "▶ Media3 Player",
-                    color = AndroidGreenAccent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text("Go HTTP API • PostgreSQL Stream", color = AndroidSoftGrey, fontSize = 9.sp)
-            }
-            Box(
-                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp)
-                    .clip(RoundedCornerShape(3.dp)).background(AndroidGreenDarkContainer)
-                    .padding(horizontal = 5.dp, vertical = 2.dp)
-            ) {
-                Text(
-                    "1080p 60fps",
-                    color = AndroidGreenAccent,
-                    fontSize = 8.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            Box(
-                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp)
-                    .background(AndroidGreenAccent)
+            Image(
+                painter = painterResource(screenshots.first()),
+                contentDescription = "$projectName Screenshot",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp))
             )
         }
-
-        Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp))
-                .background(Color(0xFF141C18)).padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+    } else {
+        val pagerState = rememberPagerState(pageCount = { screenshots.size })
+        Column(
+            modifier = Modifier.fillMaxSize().padding(6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                "⚡ Go Backend API: 24ms",
-                color = AndroidGreenAccent,
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Text("Buffer: 4.2s", color = AndroidSoftGrey, fontSize = 9.sp)
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.weight(1f).fillMaxWidth()
+            ) { page ->
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(screenshots[page]),
+                        contentDescription = "$projectName Screenshot ${page + 1}",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp))
+                    )
+                }
+            }
+            if (screenshots.size > 1) {
+                Row(
+                    modifier = Modifier.padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    repeat(screenshots.size) { index ->
+                        val isSelected = pagerState.currentPage == index
+                        Box(
+                            modifier = Modifier
+                                .size(if (isSelected) 6.dp else 4.dp)
+                                .clip(CircleShape)
+                                .background(if (isSelected) AndroidGreenAccent else AndroidSoftGrey.copy(alpha = 0.4f))
+                        )
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun ClinkPreviewContent() {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
-                .background(AndroidGreenDarkContainer).padding(8.dp)
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    "⚡ FastAPI Concurrency Engine",
-                    color = AndroidGreenAccent,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    "Migrated from Flask • High-Throughput AsyncIO",
-                    color = AndroidTextWhite,
-                    fontSize = 9.sp
-                )
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp))
-                .background(Color(0xFF141C18)).padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                "Throughput Boost: 4x",
-                color = AndroidGreenAccent,
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Text("UI Thread: 0% Blocked", color = AndroidSoftGrey, fontSize = 9.sp)
-        }
-    }
-}
-
-@Composable
-private fun GenericProjectPreviewContent(projectName: String) {
+private fun NoScreenshotPlaceholderContent(
+    projectName: String
+) {
     Box(
-        modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Text(
-            projectName, color = AndroidGreenAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = CustomIcons.Code,
+                contentDescription = null,
+                tint = AndroidGreenAccent.copy(alpha = 0.7f),
+                modifier = Modifier.size(28.dp)
+            )
+            Text(
+                text = projectName,
+                color = AndroidTextWhite,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(AndroidGreenDarkContainer)
+                    .border(1.dp, AndroidGreenAccent.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 8.dp, vertical = 3.dp)
+            ) {
+                Text(
+                    text = "Screenshots Pending",
+                    color = AndroidGreenAccent,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+        }
     }
 }
 

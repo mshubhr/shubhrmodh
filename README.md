@@ -11,9 +11,9 @@ A modern, high-performance portfolio application built with **Kotlin Multiplatfo
 - **Language:** Kotlin 2.x
 - **UI Framework:** Compose Multiplatform (WASM, JS & Android)
 - **Design System:** Material 3 with custom monochrome & dark color tokens
-- **Navigation:** Jetpack Navigation 3 pattern (`NavDisplay` & `rememberNav3BackStack`)
-- **Backend / Networking:** Ktor Server & Ktor Client
-- **Database / Caching:** Room Database & Flow
+- **Navigation:** Custom Navigation 3-inspired back-stack implementation (`NavDisplay` & `rememberNav3BackStack`)
+- **Data & State Management:** Reactive portfolio repository (`PortfolioRepository` & Kotlin Coroutines/Flow)
+- **Backend Service:** Lightweight Ktor backend server module (`server/`)
 - **Build System:** Gradle Kotlin DSL with Version Catalogs (`libs.versions.toml`)
 
 ### Module Structure

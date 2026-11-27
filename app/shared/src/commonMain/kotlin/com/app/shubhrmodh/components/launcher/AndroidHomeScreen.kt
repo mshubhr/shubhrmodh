@@ -44,9 +44,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.app.shubhrmodh.ai.AiActionTarget
+import com.app.shubhrmodh.assistant.AssistantActionTarget
 import com.app.shubhrmodh.components.CustomIcons
-import com.app.shubhrmodh.components.ai.PortfolioAiModal
+import com.app.shubhrmodh.components.assistant.PortfolioAssistantModal
 import com.app.shubhrmodh.components.motion.hoverScale
 import com.app.shubhrmodh.components.motion.pressScale
 import com.app.shubhrmodh.data.PortfolioRepository
@@ -105,12 +105,12 @@ fun AndroidHomeScreen(
                     ) {
                         Icon(
                             imageVector = CustomIcons.Sparkles,
-                            contentDescription = "Open AI Assistant",
+                            contentDescription = "Open Portfolio Assistant",
                             tint = Color(0xFF2ECC71),
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = "Ask AI ✨",
+                            text = "Ask Assistant ✨",
                             color = Color(0xFF2ECC71),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
@@ -210,7 +210,7 @@ fun AndroidHomeScreen(
                 Spacer(modifier = Modifier.height(28.dp))
 
                 val appList = listOf(
-                    LauncherAppItem("Shubhr AI", CustomIcons.Sparkles) { showAiModal = true },
+                    LauncherAppItem("Assistant", CustomIcons.Sparkles) { showAiModal = true },
                     LauncherAppItem("Exit to Web", CustomIcons.ArrowBack, onBackToPortfolio),
                     LauncherAppItem("About", CustomIcons.School) { onNavigate(NavKey.About) },
                     LauncherAppItem("Experience", CustomIcons.Work) { onNavigate(NavKey.Experience) },
@@ -306,13 +306,13 @@ fun AndroidHomeScreen(
             }
         }
         if (showAiModal) {
-            PortfolioAiModal(
+            PortfolioAssistantModal(
                 onActionSelected = { target ->
                     when (target) {
-                        AiActionTarget.Projects -> onNavigate(NavKey.Projects)
-                        AiActionTarget.Experience -> onNavigate(NavKey.Experience)
-                        AiActionTarget.Skills -> onNavigate(NavKey.Skills)
-                        AiActionTarget.Contact -> onNavigate(NavKey.Contact)
+                        AssistantActionTarget.Projects -> onNavigate(NavKey.Projects)
+                        AssistantActionTarget.Experience -> onNavigate(NavKey.Experience)
+                        AssistantActionTarget.Skills -> onNavigate(NavKey.Skills)
+                        AssistantActionTarget.Contact -> onNavigate(NavKey.Contact)
                     }
                 },
                 onDismiss = { showAiModal = false }
