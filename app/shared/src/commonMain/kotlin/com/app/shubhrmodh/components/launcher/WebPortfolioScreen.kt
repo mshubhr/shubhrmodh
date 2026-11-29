@@ -12,6 +12,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,6 +34,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -59,6 +63,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -90,11 +95,6 @@ import com.app.shubhrmodh.theme.AndroidTextWhite
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import shubhrmodh.app.shared.generated.resources.Res
 import shubhrmodh.app.shared.generated.resources.zoro
 
@@ -649,7 +649,7 @@ private fun HeroSection(
                             letterSpacing = (-1.2).sp
                         )
                         Text(
-                            text = "Focused on building reliable, high-performance Android applications and shared Kotlin Multiplatform architectures that balance engineering rigor with clean user experience.",
+                            text = PortfolioRepository.contact.summary,
                             color = AndroidSoftGrey,
                             fontSize = 15.sp,
                             lineHeight = 24.sp,
@@ -687,14 +687,27 @@ private fun HeroSection(
 
                         Spacer(Modifier.height(4.dp))
 
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(14.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                        val uriHandler = LocalUriHandler.current
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             PrimaryButton(
-                                label = "Explore my work", onClick = onProjects
+                                label = "Contact Me ✨", onClick = onContact
                             )
-                            SecondaryButton(onClick = onContact)
+                            SecondaryButton(
+                                label = "View GitHub",
+                                icon = CustomIcons.ArrowUpRight,
+                                onClick = { uriHandler.openUri(PortfolioRepository.contact.githubUrl) })
+                            SecondaryButton(
+                                label = "Download Resume",
+                                icon = CustomIcons.ArrowUpRight,
+                                onClick = { uriHandler.openUri(PortfolioRepository.contact.portfolioUrl) })
+                            SecondaryButton(
+                                label = "Explore Projects",
+                                icon = CustomIcons.ArrowRight,
+                                onClick = onProjects
+                            )
                         }
                     }
                 } else {
@@ -723,7 +736,7 @@ private fun HeroSection(
                                 letterSpacing = (-1.2).sp
                             )
                             Text(
-                                text = "Focused on building reliable, high-performance Android applications and shared Kotlin Multiplatform architectures that balance engineering rigor with clean user experience.",
+                                text = PortfolioRepository.contact.summary,
                                 color = AndroidSoftGrey,
                                 fontSize = 18.sp,
                                 lineHeight = 28.sp,
@@ -761,14 +774,27 @@ private fun HeroSection(
 
                             Spacer(Modifier.height(8.dp))
 
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(14.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                            val uriHandler = LocalUriHandler.current
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 PrimaryButton(
-                                    label = "Explore my work", onClick = onProjects
+                                    label = "Contact Me ✨", onClick = onContact
                                 )
-                                SecondaryButton(onClick = onContact)
+                                SecondaryButton(
+                                    label = "View GitHub",
+                                    icon = CustomIcons.ArrowUpRight,
+                                    onClick = { uriHandler.openUri(PortfolioRepository.contact.githubUrl) })
+                                SecondaryButton(
+                                    label = "Download Resume",
+                                    icon = CustomIcons.ArrowUpRight,
+                                    onClick = { uriHandler.openUri(PortfolioRepository.contact.portfolioUrl) })
+                                SecondaryButton(
+                                    label = "Explore Projects",
+                                    icon = CustomIcons.ArrowRight,
+                                    onClick = onProjects
+                                )
                             }
                         }
 
@@ -844,8 +870,7 @@ private fun CinematicZoroStage(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0x333DDC84),
-                        Color(0x183DDC84), Color(0x0CF0F2F0), Color.Transparent
+                        Color(0x333DDC84), Color(0x183DDC84), Color(0x0CF0F2F0), Color.Transparent
                     ), center = centerPt, radius = maxRadius
                 ), center = centerPt, radius = maxRadius
             )
@@ -996,7 +1021,10 @@ private fun SelectedWorkSection(
                         tween(350)
                     ) { it / 20 }) {
                     ProjectCard(
-                        project = project, index = index + 1, openUri = openUri
+                        project = project,
+                        index = index + 1,
+                        openUri = openUri,
+                        reduceMotion = reduceMotion
                     )
                 }
             }
@@ -1006,7 +1034,7 @@ private fun SelectedWorkSection(
 
 @Composable
 private fun ProjectCard(
-    project: ProjectItem, index: Int, openUri: (String) -> Unit
+    project: ProjectItem, index: Int, openUri: (String) -> Unit, reduceMotion: Boolean = false
 ) {
     val hoverSource = remember { MutableInteractionSource() }
     val isHovered by hoverSource.collectIsHoveredAsState()
@@ -1017,17 +1045,23 @@ private fun ProjectCard(
     )
 
     Card(
-        modifier = Modifier.fillMaxWidth().hoverScale(isHovered, scale = 1.01f)
+        modifier = Modifier.fillMaxWidth()
+            .hoverScale(isHovered, scale = 1.01f, reduceMotion = reduceMotion)
             .border(1.dp, borderColor, RoundedCornerShape(16.dp)),
         colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
         shape = RoundedCornerShape(16.dp)
     ) {
         BoxWithConstraints(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 24.dp)
+            modifier = Modifier.fillMaxWidth()
         ) {
+            val isSmallMobile = maxWidth < 480.dp
             val isDesktop = maxWidth >= 840.dp
+            val paddingDp = if (isSmallMobile) 16.dp else 28.dp
 
-            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            Column(
+                modifier = Modifier.padding(paddingDp),
+                verticalArrangement = Arrangement.spacedBy(20.dp)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -1136,6 +1170,40 @@ private fun ProjectCard(
                                 )
                             }
                         }
+
+                        if (!project.architectureDiagramUrl.isNullOrBlank()) {
+                            val archInteraction = remember { MutableInteractionSource() }
+                            val isArchHovered by archInteraction.collectIsHoveredAsState()
+
+                            Row(
+                                modifier = Modifier.clip(RoundedCornerShape(6.dp))
+                                    .background(if (isArchHovered) AndroidGreenDarkContainer else AndroidCardInner)
+                                    .border(
+                                        1.dp,
+                                        if (isArchHovered) AndroidGreenAccent else AndroidBorderDark,
+                                        RoundedCornerShape(6.dp)
+                                    ).clickable(
+                                        role = Role.Button,
+                                        interactionSource = archInteraction,
+                                        indication = null
+                                    ) { openUri(project.architectureDiagramUrl) }
+                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "Architecture",
+                                    color = if (isArchHovered) AndroidGreenAccent else AndroidTextWhite,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Icon(
+                                    imageVector = CustomIcons.ArrowUpRight,
+                                    contentDescription = null,
+                                    tint = if (isArchHovered) AndroidGreenAccent else AndroidTextWhite,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            }
+                        }
                     }
                 }
 
@@ -1170,6 +1238,24 @@ private fun ProjectCard(
                                 fontSize = 15.sp,
                                 lineHeight = 23.sp
                             )
+
+                            if (!project.testCoverage.isNullOrBlank()) {
+                                Box(
+                                    modifier = Modifier.clip(RoundedCornerShape(6.dp))
+                                        .background(Color(0xFF132219)).border(
+                                            1.dp,
+                                            AndroidGreenAccent.copy(alpha = 0.4f),
+                                            RoundedCornerShape(6.dp)
+                                        ).padding(horizontal = 10.dp, vertical = 5.dp)
+                                ) {
+                                    Text(
+                                        text = "🧪 Verified Evidence: ${project.testCoverage}",
+                                        color = AndroidGreenAccent,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                            }
 
                             if (project.bullets.isNotEmpty()) {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1256,6 +1342,24 @@ private fun ProjectCard(
                             lineHeight = 22.sp
                         )
 
+                        if (!project.testCoverage.isNullOrBlank()) {
+                            Box(
+                                modifier = Modifier.clip(RoundedCornerShape(6.dp))
+                                    .background(Color(0xFF132219)).border(
+                                        1.dp,
+                                        AndroidGreenAccent.copy(alpha = 0.4f),
+                                        RoundedCornerShape(6.dp)
+                                    ).padding(horizontal = 10.dp, vertical = 5.dp)
+                            ) {
+                                Text(
+                                    text = "🧪 Verified Evidence: ${project.testCoverage}",
+                                    color = AndroidGreenAccent,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
+
                         ProjectAppPreview(
                             project = project,
                             isDesktop = false,
@@ -1324,9 +1428,7 @@ private fun ProjectCard(
 
 @Composable
 private fun ProjectAppPreview(
-    project: ProjectItem,
-    modifier: Modifier = Modifier,
-    isDesktop: Boolean = false
+    project: ProjectItem, modifier: Modifier = Modifier, isDesktop: Boolean = false
 ) {
     val hoverSource = remember { MutableInteractionSource() }
     val isHovered by hoverSource.collectIsHoveredAsState()
@@ -1338,25 +1440,17 @@ private fun ProjectAppPreview(
     }
 
     Box(
-        modifier = containerModifier
-            .hoverable(hoverSource)
-            .clip(RoundedCornerShape(12.dp))
-            .background(AndroidCardInner)
-            .border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp))
-            .padding(10.dp),
-        contentAlignment = Alignment.Center
+        modifier = containerModifier.hoverable(hoverSource).clip(RoundedCornerShape(12.dp))
+            .background(AndroidCardInner).border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp))
+            .padding(10.dp), contentAlignment = Alignment.Center
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(RoundedCornerShape(8.dp))
+            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFF0A0E0C))
                 .border(1.dp, Color(0xFF1E2822), RoundedCornerShape(8.dp))
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color(0xFF121815))
+                modifier = Modifier.fillMaxWidth().background(Color(0xFF121815))
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -1372,9 +1466,7 @@ private fun ProjectAppPreview(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
-                        modifier = Modifier
-                            .size(5.dp)
-                            .clip(CircleShape)
+                        modifier = Modifier.size(5.dp).clip(CircleShape)
                             .background(AndroidGreenAccent)
                     )
                     Text(
@@ -1388,8 +1480,7 @@ private fun ProjectAppPreview(
 
             if (project.screenshots.isNotEmpty()) {
                 RealProjectScreenshotsContent(
-                    screenshots = project.screenshots,
-                    projectName = project.name
+                    screenshots = project.screenshots, projectName = project.name
                 )
             } else {
                 NoScreenshotPlaceholderContent(
@@ -1402,13 +1493,11 @@ private fun ProjectAppPreview(
 
 @Composable
 private fun RealProjectScreenshotsContent(
-    screenshots: List<DrawableResource>,
-    projectName: String
+    screenshots: List<DrawableResource>, projectName: String
 ) {
     if (screenshots.size == 1) {
         Box(
-            modifier = Modifier.fillMaxSize().padding(6.dp),
-            contentAlignment = Alignment.Center
+            modifier = Modifier.fillMaxSize().padding(6.dp), contentAlignment = Alignment.Center
         ) {
             Image(
                 painter = painterResource(screenshots.first()),
@@ -1424,12 +1513,10 @@ private fun RealProjectScreenshotsContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                state = pagerState, modifier = Modifier.weight(1f).fillMaxWidth()
             ) { page ->
                 Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                    modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(screenshots[page]),
@@ -1448,10 +1535,12 @@ private fun RealProjectScreenshotsContent(
                     repeat(screenshots.size) { index ->
                         val isSelected = pagerState.currentPage == index
                         Box(
-                            modifier = Modifier
-                                .size(if (isSelected) 6.dp else 4.dp)
-                                .clip(CircleShape)
-                                .background(if (isSelected) AndroidGreenAccent else AndroidSoftGrey.copy(alpha = 0.4f))
+                            modifier = Modifier.size(if (isSelected) 6.dp else 4.dp)
+                                .clip(CircleShape).background(
+                                    if (isSelected) AndroidGreenAccent else AndroidSoftGrey.copy(
+                                        alpha = 0.4f
+                                    )
+                                )
                         )
                     }
                 }
@@ -1465,8 +1554,7 @@ private fun NoScreenshotPlaceholderContent(
     projectName: String
 ) {
     Box(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -1485,8 +1573,7 @@ private fun NoScreenshotPlaceholderContent(
                 fontWeight = FontWeight.Bold
             )
             Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
+                modifier = Modifier.clip(RoundedCornerShape(4.dp))
                     .background(AndroidGreenDarkContainer)
                     .border(1.dp, AndroidGreenAccent.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 8.dp, vertical = 3.dp)
@@ -1967,12 +2054,21 @@ private fun SectionContainer(
     BoxWithConstraints(
         Modifier.fillMaxWidth().background(AndroidDarkBg)
     ) {
-        val compact = maxWidth < 768.dp
+        val isSmallMobile = maxWidth < 480.dp
+        val isCompact = maxWidth < 768.dp
+        val horizontalPadding = when {
+            isSmallMobile -> 16.dp
+            isCompact -> 24.dp
+            else -> 64.dp
+        }
+        val verticalPadding = when {
+            isSmallMobile -> 32.dp
+            isCompact -> 48.dp
+            else -> 64.dp
+        }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = if (compact) 24.dp else 64.dp)
-                .padding(
-                    top = if (compact) 48.dp else 64.dp, bottom = if (compact) 48.dp else 64.dp
-                )
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = horizontalPadding, vertical = verticalPadding)
         ) {
             Text(
                 text = eyebrow,
@@ -1985,11 +2081,11 @@ private fun SectionContainer(
             Text(
                 text = title,
                 color = AndroidTextWhite,
-                fontSize = if (compact) 26.sp else 36.sp,
-                lineHeight = if (compact) 32.sp else 44.sp,
+                fontSize = if (isSmallMobile) 22.sp else if (isCompact) 26.sp else 36.sp,
+                lineHeight = if (isSmallMobile) 28.sp else if (isCompact) 32.sp else 44.sp,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.5).sp
-            )
+                letterSpacing = (-0.5).sp,
+                modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(28.dp))
             content()
         }

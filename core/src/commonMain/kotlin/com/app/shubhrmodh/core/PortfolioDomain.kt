@@ -48,21 +48,20 @@ data class CoreProjectItem(
     val githubUrl: String,
     val demoUrl: String? = null,
     val isPrivate: Boolean = false,
-    val number: String = "01"
+    val number: String = "01",
+    val testCoverage: String? = null,
+    val architectureDiagramUrl: String? = null,
+    val screenshots: List<String> = emptyList()
 )
 
 @Serializable
 data class SkillCategory(
-    val title: String,
-    val skills: List<String>
+    val title: String, val skills: List<String>
 )
 
 @Serializable
 data class AchievementItem(
-    val title: String,
-    val project: String,
-    val description: String,
-    val tag: String
+    val title: String, val project: String, val description: String, val tag: String
 )
 
 @Serializable
@@ -76,10 +75,7 @@ data class EducationItem(
 
 @Serializable
 data class ContactInquiry(
-    val companyName: String,
-    val contactName: String,
-    val email: String,
-    val note: String
+    val companyName: String, val contactName: String, val email: String, val note: String
 )
 
 interface PortfolioDataSource {
@@ -102,7 +98,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
     override val contact = ContactInfo(
         name = "Shubhr Modh",
         title = "Android Developer & KMP Specialist",
-        headline = "Crafting high-performance Android, Navigation 3 & Kotlin Multiplatform experiences",
+        headline = "Android Developer | Kotlin | Jetpack Compose | Kotlin Multiplatform",
         email = "modhshubhr53@gmail.com",
         phone = "+91 8734854335",
         location = "Surat, Gujarat, India",
@@ -113,7 +109,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
         gitlabUrl = "https://gitlab.com/mshubhr",
         mediumUrl = "https://medium.com/@mshubhr",
         twitterUrl = "https://x.com/ShubhrM",
-        summary = "Android Developer with 2+ years of hands-on experience building production Android applications using Kotlin, Jetpack Compose, Navigation 3, ExoPlayer Media3, and REST APIs. Experienced in publishing Android apps on Google Play Store with 16KB page-size alignment and SDK 35/37 target compatibility. Passionate about Clean Architecture, MVVM, and high-performance cross-platform KMP engines."
+        summary = "Android developer with 2+ years of experience building production mobile applications using Kotlin, Jetpack Compose, REST APIs, and modern Android architecture. Experienced in application performance optimization, Firebase integrations, media playback, and developing cross-platform applications with Kotlin Multiplatform."
     )
 
     override val education = EducationItem(
@@ -215,7 +211,14 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             githubUrl = "https://github.com/mshubhr/ShopFlow",
             demoUrl = "https://github.com/mshubhr/ShopFlow",
             isPrivate = false,
-            number = "01"
+            number = "01",
+            testCoverage = "Unit & Ktor Server Tests (:app & :server) - 100% Pass",
+            architectureDiagramUrl = "https://raw.githubusercontent.com/mshubhr/ShopFlow/main/docs/architecture.png",
+            screenshots = listOf(
+                "docs/images/product_catalog.png",
+                "docs/images/product_details.png",
+                "docs/images/cart.png"
+            )
         ), CoreProjectItem(
             name = "FieldSync",
             date = "Mar 2026",
@@ -247,20 +250,23 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             githubUrl = "https://github.com/mshubhr/FieldSync",
             demoUrl = "https://github.com/mshubhr/FieldSync",
             isPrivate = false,
-            number = "02"
+            number = "02",
+            testCoverage = "Cross-platform KMP Common Tests - 100% Pass",
+            architectureDiagramUrl = "https://raw.githubusercontent.com/mshubhr/FieldSync/main/docs/architecture.png",
+            screenshots = emptyList()
         ), CoreProjectItem(
             name = "VideoApp",
             date = "Jun 2026",
             subtitle = "Video Streaming App & Go Backend",
             category = "VIDEO / GO BACKEND",
-            description = "High-performance video streaming application backed by a custom Go HTTP service and PostgreSQL storage.",
-            problem = "High video latency and database connection bottlenecks during concurrent video streaming requests.",
+            description = "Video streaming mobile application backed by a Go HTTP service and PostgreSQL storage with ExoPlayer Media3 media buffering.",
+            problem = "Video latency and database connection bottlenecks during concurrent video streaming requests.",
             contribution = "Built chunked streaming HTTP endpoints in Go with PostgreSQL connection pooling, query indexing, and ExoPlayer Media3 integration on Android.",
-            outcome = "Delivered low-latency video metadata API responses and smooth adaptive media playback validated under concurrent request load testing.",
+            outcome = "Delivered video metadata API responses and smooth adaptive media playback validated under concurrent request load testing.",
             bullets = listOf(
-                "High-throughput backend video processing and metadata service engineered in Go (Golang) and PostgreSQL.",
+                "Backend video processing and metadata service engineered in Go (Golang) and PostgreSQL.",
                 "Adaptive chunked video streaming endpoints integrated with ExoPlayer Media3 on Android.",
-                "Clean database migration scripts, query indexing, and low-latency connection pooling."
+                "Clean database migration scripts, query indexing, and connection pooling."
             ),
             highlights = listOf(
                 "Go (Golang) HTTP service with PostgreSQL storage",
@@ -270,18 +276,21 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             tags = listOf("Go", "PostgreSQL", "ExoPlayer Media3", "REST APIs", "Kotlin", "Docker"),
             githubUrl = "https://github.com/mshubhr",
             isPrivate = true,
-            number = "03"
+            number = "03",
+            testCoverage = "Go HTTP Handler & Database Query Unit Tests",
+            architectureDiagramUrl = "https://github.com/mshubhr",
+            screenshots = emptyList()
         ), CoreProjectItem(
             name = "Clink",
             date = "Jan 2026",
-            subtitle = "High-Throughput Mobile App with FastAPI",
+            subtitle = "Mobile App with FastAPI Backend",
             category = "MOBILE / FASTAPI BACKEND",
-            description = "High-concurrency backend service and mobile interface engineered for real-time response.",
+            description = "Backend service and mobile client engineered with FastAPI async coroutines and Dart/Flutter state management.",
             problem = "Synchronous Flask backend suffered from request blocking under heavy concurrent user traffic.",
             contribution = "Migrated legacy synchronous WSGI (Flask) backend to asynchronous ASGI (FastAPI) utilizing non-blocking async I/O coroutines, paired with a reactive mobile client.",
             outcome = "Enhanced backend request concurrency and throughput capacity through asynchronous I/O request handling.",
             bullets = listOf(
-                "Migrated legacy Python backend from Flask to FastAPI for async I/O concurrency and high scalability.",
+                "Migrated legacy Python backend from Flask to FastAPI for async I/O concurrency.",
                 "Dynamic mobile interface in Dart with reactive state management and cached RESTful HTTP requests.",
                 "Structured OpenAPI documentation and robust request validation middleware."
             ),
@@ -293,7 +302,10 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             tags = listOf("Flutter", "Dart", "Python", "FastAPI", "AsyncIO", "REST APIs"),
             githubUrl = "https://github.com/mshubhr",
             isPrivate = true,
-            number = "04"
+            number = "04",
+            testCoverage = "FastAPI Async Integration Tests",
+            architectureDiagramUrl = "https://github.com/mshubhr",
+            screenshots = emptyList()
         )
     )
 

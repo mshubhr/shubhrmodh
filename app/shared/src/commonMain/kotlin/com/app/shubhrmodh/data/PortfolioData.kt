@@ -28,10 +28,15 @@ data class ProjectItem(
     val demoUrl: String? = null,
     val isPrivate: Boolean = false,
     val number: String = "01",
+    val testCoverage: String? = null,
+    val architectureDiagramUrl: String? = null,
+    val screenshotUrls: List<String> = emptyList(),
     val screenshots: List<DrawableResource> = emptyList()
 ) {
     companion object {
-        fun fromCore(core: CoreProjectItem, screenshots: List<DrawableResource> = emptyList()): ProjectItem {
+        fun fromCore(
+            core: CoreProjectItem, screenshots: List<DrawableResource> = emptyList()
+        ): ProjectItem {
             return ProjectItem(
                 name = core.name,
                 date = core.date,
@@ -48,6 +53,9 @@ data class ProjectItem(
                 demoUrl = core.demoUrl,
                 isPrivate = core.isPrivate,
                 number = core.number,
+                testCoverage = core.testCoverage,
+                architectureDiagramUrl = core.architectureDiagramUrl,
+                screenshotUrls = core.screenshots,
                 screenshots = screenshots
             )
         }
@@ -66,7 +74,7 @@ object PortfolioRepository {
     fun observeContact(): Flow<ContactInfo> = CoreRepository.observeContact()
     fun observeExperiences(): Flow<List<ExperienceItem>> = CoreRepository.observeExperiences()
     fun observeProjects(): Flow<List<ProjectItem>> =
-        CoreRepository.observeProjects().map<List<CoreProjectItem>, List<ProjectItem>> { coreList ->
+        CoreRepository.observeProjects().map { coreList ->
             coreList.map { ProjectItem.fromCore(it) }
         }
 }

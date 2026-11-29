@@ -34,8 +34,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
-      - name: Run Unit Tests (:app:shared:check)
+      - name: Run Unit & Shared Tests (:app:shared:check)
         run: ./gradlew :app:shared:check --no-daemon
+
+      - name: Run Server API Tests (:server:test)
+        run: ./gradlew :server:test --no-daemon
 
       - name: Run Static Analysis & Lint Checks
         run: ./gradlew lintDebug --no-daemon

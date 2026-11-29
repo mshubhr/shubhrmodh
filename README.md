@@ -1,8 +1,12 @@
 # Shubhr Modh — Android & Kotlin Multiplatform Portfolio
 
-A modern, high-performance portfolio application built with **Kotlin Multiplatform** and **Compose Multiplatform**. It features a dual-experience interface: an **Editorial Web Portfolio** for desktop and mobile web visitors, and an interactive **Android OS Simulator Launcher** showcasing native Android engineering concepts, Navigation 3 architecture, and media engines.
+A modern portfolio application built with **Kotlin Multiplatform** and **Compose Multiplatform**. It
+features a dual-experience interface: an **Editorial Web Portfolio** for desktop and mobile web
+visitors, and an interactive **Android OS Simulator Launcher** showcasing native Android engineering
+concepts, Navigation 3 architecture, and media engines.
 
-**Live Web Portfolio:** [https://portfolio-mshubhr.vercel.app/](https://portfolio-mshubhr.vercel.app/)
+**Canonical Live Web
+Portfolio:** [https://portfolio-mshubhr.vercel.app/](https://portfolio-mshubhr.vercel.app/)
 
 ---
 
@@ -10,10 +14,12 @@ A modern, high-performance portfolio application built with **Kotlin Multiplatfo
 
 - **Language:** Kotlin 2.x
 - **UI Framework:** Compose Multiplatform (WASM, JS & Android)
-- **Design System:** Material 3 with custom monochrome & dark color tokens
-- **Navigation:** Custom Navigation 3-inspired back-stack implementation (`NavDisplay` & `rememberNav3BackStack`)
-- **Data & State Management:** Reactive portfolio repository (`PortfolioRepository` & Kotlin Coroutines/Flow)
-- **Backend Service:** Lightweight Ktor backend server module (`server/`)
+- **Design System:** Material 3 with custom dark color tokens
+- **Navigation:** Custom Navigation 3-inspired back-stack implementation (`NavDisplay` &
+  `rememberNav3BackStack` with `rememberSaveable` state preservation)
+- **Data & State Management:** Reactive portfolio repository (`PortfolioRepository` & Kotlin
+  Coroutines/Flow)
+- **Backend Service:** Production-grade Ktor REST API server module (`server/`)
 - **Build System:** Gradle Kotlin DSL with Version Catalogs (`libs.versions.toml`)
 
 ### Module Structure
@@ -23,53 +29,86 @@ A modern, high-performance portfolio application built with **Kotlin Multiplatfo
 │   ├── androidApp/   # Native Android Application target
 │   ├── shared/       # Shared Compose Multiplatform UI & portfolio domain models
 │   └── webApp/       # Web entry point (Kotlin/Wasm & Kotlin/JS)
-├── core/             # Shared foundational models and utilities
-└── server/           # Ktor backend server
+├── core/             # Shared foundational models, domain interfaces & repository
+└── server/           # Ktor REST API backend server
 ```
 
 ---
 
-## 🚀 Running the Project
+## 🚀 Building & Testing
 
 ### Web Application (Kotlin/Wasm & Kotlin/JS)
+
 Run the WebAssembly target (recommended for modern browsers):
+
 ```bash
 ./gradlew :app:webApp:wasmJsBrowserDevelopmentRun
 ```
+
 Run the JavaScript target:
+
 ```bash
 ./gradlew :app:webApp:jsBrowserDevelopmentRun
 ```
 
 ### Android Application
-Build and install the debug APK on a connected device or emulator:
+
+Build and assemble the debug APK:
+
 ```bash
 ./gradlew :app:androidApp:assembleDebug
 ```
 
-### Ktor Backend Server
-Run the local Ktor server:
+### Ktor REST API Server
+
+Run the local Ktor backend server:
+
 ```bash
 ./gradlew :server:run
 ```
 
----
+### Automated Testing
 
-## 📦 Deployment Configuration
+Run unit and multiplatform shared tests:
 
-The WebAssembly distribution bundle is generated via:
 ```bash
-./gradlew :app:webApp:wasmJsBrowserDistribution
+./gradlew :app:shared:check
 ```
-The production output directory is `app/webApp/build/dist/wasmJs/productionExecutable`, configured for continuous deployment on Vercel and GitHub Actions.
+
+Run Ktor server API integration tests:
+
+```bash
+./gradlew :server:test
+```
 
 ---
 
-## 👤 Contact & Links
+## 📦 CI / CD Pipeline
+
+Continuous integration and deployment is managed via GitHub Actions
+([.github/workflows/deploy.yml](.github/workflows/deploy.yml)):
+
+1. **Validation & Testing Job**:
+    - Shared multiplatform unit tests (`:app:shared:check`)
+    - Server REST API tests (`:server:test`)
+    - Android static analysis and lint checks (`lintDebug`)
+    - Android application build (`:app:androidApp:assembleDebug`)
+2. **Deployment Job**:
+    - Builds production WebAssembly bundle (`:app:webApp:wasmJsBrowserDistribution`)
+    - Deploys to GitHub Pages & Vercel (`https://portfolio-mshubhr.vercel.app/`)
+
+---
+
+## 👤 Contact & Canonical Links
 
 - **Name:** Shubhr Modh
-- **Role:** Android Developer & KMP Specialist
+- **Title:** Android Developer & KMP Specialist
 - **Location:** Surat, Gujarat, India
+- **Canonical Live
+  Portfolio:** [https://portfolio-mshubhr.vercel.app/](https://portfolio-mshubhr.vercel.app/)
 - **GitHub:** [https://github.com/mshubhr](https://github.com/mshubhr)
-- **LinkedIn:** [https://www.linkedin.com/in/shubhr-modh-05b232222](https://www.linkedin.com/in/shubhr-modh-05b232222)
+-
+
+**LinkedIn:** [https://www.linkedin.com/in/shubhr-modh-05b232222](https://www.linkedin.com/in/shubhr-modh-05b232222)
+
 - **Email:** [modhshubhr53@gmail.com](mailto:modhshubhr53@gmail.com)

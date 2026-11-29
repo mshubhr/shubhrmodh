@@ -57,7 +57,8 @@ fun App(
                         onBack = { backStack.pop() })
 
                     is NavKey.ProjectDetail -> ProjectsScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }, initialProject = key.project
+                    )
 
                     is NavKey.Skills -> SkillsScreen(
                         onBack = { backStack.pop() })

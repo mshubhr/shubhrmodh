@@ -54,18 +54,15 @@ import com.app.shubhrmodh.theme.White70
 
 @Composable
 fun ProjectsScreen(
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    onBack: () -> Unit, initialProject: ProjectItem? = null, modifier: Modifier = Modifier
 ) {
     val projects = PortfolioRepository.projects
-    var selectedProject by remember { mutableStateOf(projects.first()) }
+    var selectedProject by remember { mutableStateOf(initialProject ?: projects.first()) }
     val scrollState = rememberScrollState()
     val uriHandler = LocalUriHandler.current
 
     BoxWithConstraints(
-        modifier = modifier
-            .fillMaxSize()
-            .background(PureBlack)
+        modifier = modifier.fillMaxSize().background(PureBlack)
     ) {
         val isWide = maxWidth >= 680.dp
 
@@ -80,15 +77,11 @@ fun ProjectsScreen(
 
             if (isWide) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
+                    modifier = Modifier.fillMaxSize().padding(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Column(
-                        modifier = Modifier
-                            .weight(0.42f)
-                            .fillMaxHeight()
+                        modifier = Modifier.weight(0.42f).fillMaxHeight()
                             .verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -102,13 +95,12 @@ fun ProjectsScreen(
                         projects.forEach { project ->
                             val isSelected = project.name == selectedProject.name
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) PureWhite else White08)
-                                    .border(1.dp, if (isSelected) PureWhite else BorderWhite, RoundedCornerShape(12.dp))
-                                    .clickable { selectedProject = project }
-                                    .padding(14.dp),
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                                    .background(if (isSelected) PureWhite else White08).border(
+                                        1.dp,
+                                        if (isSelected) PureWhite else BorderWhite,
+                                        RoundedCornerShape(12.dp)
+                                    ).clickable { selectedProject = project }.padding(14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
@@ -139,9 +131,7 @@ fun ProjectsScreen(
 
                     AnimatedContent(
                         targetState = selectedProject,
-                        modifier = Modifier
-                            .weight(0.58f)
-                            .fillMaxHeight(),
+                        modifier = Modifier.weight(0.58f).fillMaxHeight(),
                         label = "ProjectDetailScene"
                     ) { project ->
                         ProjectDetailCard(
@@ -153,9 +143,7 @@ fun ProjectsScreen(
                 }
             } else {
                 Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(scrollState)
+                    modifier = Modifier.fillMaxSize().verticalScroll(scrollState)
                         .padding(horizontal = 20.dp, vertical = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
@@ -174,20 +162,15 @@ fun ProjectsScreen(
 
 @Composable
 fun ProjectDetailCard(
-    project: ProjectItem,
-    onOpenGitHub: () -> Unit,
-    modifier: Modifier = Modifier
+    project: ProjectItem, onOpenGitHub: () -> Unit, modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier
-            .border(1.dp, BorderWhite, RoundedCornerShape(16.dp)),
+        modifier = modifier.border(1.dp, BorderWhite, RoundedCornerShape(16.dp)),
         colors = CardDefaults.cardColors(containerColor = White08),
         shape = RoundedCornerShape(16.dp)
     ) {
         Column(
-            modifier = Modifier
-                .padding(20.dp)
-                .verticalScroll(rememberScrollState())
+            modifier = Modifier.padding(20.dp).verticalScroll(rememberScrollState())
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -202,9 +185,7 @@ fun ProjectDetailCard(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = project.subtitle,
-                        color = White70,
-                        fontSize = 12.sp
+                        text = project.subtitle, color = White70, fontSize = 12.sp
                     )
                 }
                 Text(
@@ -212,8 +193,7 @@ fun ProjectDetailCard(
                     color = PureWhite,
                     fontSize = 11.sp,
                     fontFamily = FontFamily.Monospace,
-                    modifier = Modifier
-                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
+                    modifier = Modifier.border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }
@@ -231,9 +211,7 @@ fun ProjectDetailCard(
 
             project.bullets.forEach { bullet ->
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     verticalAlignment = Alignment.Top
                 ) {
                     Text(
@@ -244,10 +222,7 @@ fun ProjectDetailCard(
                         modifier = Modifier.padding(end = 8.dp)
                     )
                     Text(
-                        text = bullet,
-                        color = White70,
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp
+                        text = bullet, color = White70, fontSize = 12.sp, lineHeight = 18.sp
                     )
                 }
             }
@@ -265,8 +240,7 @@ fun ProjectDetailCard(
                         color = PureBlack,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier
-                            .background(PureWhite, RoundedCornerShape(4.dp))
+                        modifier = Modifier.background(PureWhite, RoundedCornerShape(4.dp))
                             .padding(horizontal = 7.dp, vertical = 3.dp)
                     )
                 }
@@ -275,10 +249,9 @@ fun ProjectDetailCard(
             Spacer(modifier = Modifier.height(18.dp))
 
             Button(
-                onClick = onOpenGitHub,
-                colors = ButtonDefaults.buttonColors(containerColor = PureWhite, contentColor = PureBlack),
-                shape = RoundedCornerShape(8.dp),
-                modifier = Modifier.fillMaxWidth()
+                onClick = onOpenGitHub, colors = ButtonDefaults.buttonColors(
+                    containerColor = PureWhite, contentColor = PureBlack
+                ), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(
                     imageVector = CustomIcons.GitHub,

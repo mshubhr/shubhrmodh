@@ -14,7 +14,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import com.app.shubhrmodh.data.ProjectItem
 
@@ -62,10 +63,6 @@ sealed interface NavKey {
     }
 }
 
-/**
- * Custom Navigation 3-inspired type-safe backstack manager supporting singleTop, pop operations,
- * and deterministic root resets.
- */
 class Nav3BackStack(
     initial: NavKey = NavKey.WebPortfolio
 ) {
@@ -92,13 +89,6 @@ class Nav3BackStack(
         return false
     }
 
-    fun replaceTop(key: NavKey) {
-        if (stack.isNotEmpty()) {
-            stack.removeAt(stack.size - 1)
-        }
-        stack.add(key)
-    }
-
     fun popToPortfolio() {
         stack.clear()
         stack.add(NavKey.WebPortfolio)
@@ -109,44 +99,83 @@ class Nav3BackStack(
         stack.add(NavKey.Home)
     }
 
-    fun removeEntry(key: NavKey) {
-        if (stack.size > 1) {
-            stack.remove(key)
-        }
+    companion object {
+        val Saver: Saver<Nav3BackStack, List<String>> =
+            Saver(save = { backStack -> backStack.stack.map { it.title } }, restore = { savedList ->
+                val backStack = Nav3BackStack()
+                backStack.stack.clear()
+                if (savedList.isNotEmpty()) {
+                    savedList.forEach { title ->
+                        val key = when (title) {
+                            NavKey.WebPortfolio.title -> NavKey.WebPortfolio
+                            NavKey.Home.title -> NavKey.Home
+                            NavKey.About.title -> NavKey.About
+                            NavKey.Experience.title -> NavKey.Experience
+                            NavKey.Projects.title -> NavKey.Projects
+                            NavKey.Skills.title -> NavKey.Skills
+                            NavKey.Achievements.title -> NavKey.Achievements
+                            NavKey.Contact.title -> NavKey.Contact
+                            NavKey.Recents.title -> NavKey.Recents
+                            else -> NavKey.WebPortfolio
+                        }
+                        backStack.stack.add(key)
+                    }
+                } else {
+                    backStack.stack.add(NavKey.WebPortfolio)
+                }
+                backStack
+            })
     }
 }
 
 @Composable
 fun rememberNav3BackStack(initial: NavKey = NavKey.WebPortfolio): Nav3BackStack {
-    return remember { Nav3BackStack(initial) }
+    return rememberSaveable(saver = Nav3BackStack.Saver) {
+        Nav3BackStack(initial)
+    }
 }
 
 @Composable
 fun NavDisplay(
-    backStack: Nav3BackStack,
-    modifier: Modifier = Modifier,
-    content: @Composable (NavKey) -> Unit
+    backStack: Nav3BackStack, modifier: Modifier = Modifier, content: @Composable (NavKey) -> Unit
 ) {
     AnimatedContent(
-        targetState = backStack.current,
-        transitionSpec = {
+        targetState = backStack.current, transitionSpec = {
             val easing = FastOutSlowInEasing
             if (targetState == NavKey.WebPortfolio) {
-                (fadeIn(animationSpec = tween(250, easing = easing)) + scaleIn(initialScale = 0.96f, animationSpec = tween(250, easing = easing)))
-                    .togetherWith(fadeOut(animationSpec = tween(200, easing = easing)) + scaleOut(targetScale = 1.04f, animationSpec = tween(200, easing = easing)))
+                (fadeIn(animationSpec = tween(250, easing = easing)) + scaleIn(
+                    initialScale = 0.96f, animationSpec = tween(250, easing = easing)
+                )).togetherWith(
+                    fadeOut(animationSpec = tween(200, easing = easing)) + scaleOut(
+                        targetScale = 1.04f, animationSpec = tween(200, easing = easing)
+                    )
+                )
             } else if (targetState == NavKey.Home) {
-                (fadeIn(animationSpec = tween(250, easing = easing)) + scaleIn(initialScale = 0.94f, animationSpec = tween(250, easing = easing)))
-                    .togetherWith(fadeOut(animationSpec = tween(200, easing = easing)) + scaleOut(targetScale = 1.04f, animationSpec = tween(200, easing = easing)))
+                (fadeIn(animationSpec = tween(250, easing = easing)) + scaleIn(
+                    initialScale = 0.94f, animationSpec = tween(250, easing = easing)
+                )).togetherWith(
+                    fadeOut(animationSpec = tween(200, easing = easing)) + scaleOut(
+                        targetScale = 1.04f, animationSpec = tween(200, easing = easing)
+                    )
+                )
             } else if (initialState == NavKey.Home || initialState == NavKey.WebPortfolio) {
-                (fadeIn(animationSpec = tween(280, easing = easing)) + scaleIn(initialScale = 1.04f, animationSpec = tween(280, easing = easing)))
-                    .togetherWith(fadeOut(animationSpec = tween(220, easing = easing)) + scaleOut(targetScale = 0.96f, animationSpec = tween(220, easing = easing)))
+                (fadeIn(animationSpec = tween(280, easing = easing)) + scaleIn(
+                    initialScale = 1.04f, animationSpec = tween(280, easing = easing)
+                )).togetherWith(
+                    fadeOut(animationSpec = tween(220, easing = easing)) + scaleOut(
+                        targetScale = 0.96f, animationSpec = tween(220, easing = easing)
+                    )
+                )
             } else {
-                (slideInHorizontally(initialOffsetX = { it / 2 }, animationSpec = tween(260, easing = easing)) + fadeIn(animationSpec = tween(260, easing = easing)))
-                    .togetherWith(slideOutHorizontally(targetOffsetX = { -it / 4 }, animationSpec = tween(260, easing = easing)) + fadeOut(animationSpec = tween(200, easing = easing)))
+                (slideInHorizontally(
+                    initialOffsetX = { it / 2 }, animationSpec = tween(260, easing = easing)
+                ) + fadeIn(animationSpec = tween(260, easing = easing))).togetherWith(
+                    slideOutHorizontally(
+                        targetOffsetX = { -it / 4 }, animationSpec = tween(260, easing = easing)
+                    ) + fadeOut(animationSpec = tween(200, easing = easing))
+                )
             }
-        },
-        modifier = modifier.fillMaxSize(),
-        label = "Nav3SceneTransition"
+        }, modifier = modifier.fillMaxSize(), label = "Nav3SceneTransition"
     ) { key ->
         Box(modifier = Modifier.fillMaxSize()) {
             content(key)
