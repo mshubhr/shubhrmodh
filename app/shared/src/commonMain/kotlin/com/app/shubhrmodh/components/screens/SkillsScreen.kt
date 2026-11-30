@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
@@ -23,18 +24,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.motion.MotionCollapsingHeader
 import com.app.shubhrmodh.data.PortfolioRepository
-import com.app.shubhrmodh.theme.BorderWhite
+import com.app.shubhrmodh.theme.AndroidCardDark
+import com.app.shubhrmodh.theme.AndroidDarkBg
+import com.app.shubhrmodh.theme.AndroidGreenAccent
+import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
+import com.app.shubhrmodh.theme.AndroidSoftGrey
+import com.app.shubhrmodh.theme.AndroidTextWhite
 import com.app.shubhrmodh.theme.BorderWhiteBold
-import com.app.shubhrmodh.theme.PureBlack
-import com.app.shubhrmodh.theme.PureWhite
-import com.app.shubhrmodh.theme.White08
-import com.app.shubhrmodh.theme.White70
 
 @Composable
 fun SkillsScreen(
@@ -66,7 +70,7 @@ fun SkillsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(PureBlack)
+            .background(AndroidDarkBg)
     ) {
         MotionCollapsingHeader(
             title = "Tech Stack",
@@ -80,7 +84,7 @@ fun SkillsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             FlowRow(
@@ -90,20 +94,27 @@ fun SkillsScreen(
             ) {
                 filterOptions.forEach { filter ->
                     val isSelected = selectedFilter == filter
-                    Text(
-                        text = filter,
-                        color = if (isSelected) PureBlack else PureWhite,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
+                    Box(
                         modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
                             .background(
-                                color = if (isSelected) PureWhite else White08,
-                                shape = RoundedCornerShape(16.dp)
+                                color = if (isSelected) AndroidGreenDarkContainer else AndroidCardDark
                             )
-                            .border(1.dp, BorderWhite, RoundedCornerShape(16.dp))
+                            .border(
+                                1.dp,
+                                if (isSelected) AndroidGreenAccent else BorderWhiteBold,
+                                RoundedCornerShape(16.dp)
+                            )
                             .clickable { selectedFilter = filter }
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                    )
+                            .padding(horizontal = 14.dp, vertical = 7.dp)
+                    ) {
+                        Text(
+                            text = filter,
+                            color = if (isSelected) AndroidGreenAccent else AndroidSoftGrey,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
 
@@ -111,19 +122,19 @@ fun SkillsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, BorderWhite, RoundedCornerShape(16.dp)),
-                    colors = CardDefaults.cardColors(containerColor = White08),
-                    shape = RoundedCornerShape(16.dp)
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
+                    colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Column(modifier = Modifier.padding(18.dp)) {
+                    Column(modifier = Modifier.padding(20.dp)) {
                         Text(
                             text = category.title.uppercase(),
-                            color = White70,
+                            color = AndroidGreenAccent,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(14.dp))
 
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -131,16 +142,20 @@ fun SkillsScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             category.skills.forEach { skill ->
-                                Text(
-                                    text = skill,
-                                    color = PureWhite,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Medium,
+                                Box(
                                     modifier = Modifier
-                                        .background(PureBlack, RoundedCornerShape(6.dp))
-                                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
-                                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                                )
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(Color(0xFF1E293B))
+                                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(8.dp))
+                                        .padding(horizontal = 12.dp, vertical = 7.dp)
+                                ) {
+                                    Text(
+                                        text = skill,
+                                        color = AndroidTextWhite,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
                             }
                         }
                     }

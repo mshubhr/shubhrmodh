@@ -130,3 +130,42 @@ fun rememberAnimatedParallax(
 
     return androidx.compose.ui.geometry.Offset(animX, animY)
 }
+
+data class KatanaSlash(
+    val startX: Float,
+    val startY: Float,
+    val endX: Float,
+    val endY: Float,
+    val progress: Float,
+    val color: androidx.compose.ui.graphics.Color = androidx.compose.ui.graphics.Color(0xFF00E676)
+)
+
+fun androidx.compose.ui.graphics.drawscope.DrawScope.drawKatanaSlash(
+    slash: KatanaSlash
+) {
+    if (slash.progress <= 0f || slash.progress >= 1f) return
+    val alpha = (1f - slash.progress).coerceIn(0f, 1f)
+    val headProgress = (slash.progress * 1.3f).coerceAtMost(1f)
+    val tailProgress = (slash.progress * 0.8f).coerceAtLeast(0f)
+
+    val currentStartX = slash.startX + (slash.endX - slash.startX) * tailProgress
+    val currentStartY = slash.startY + (slash.endY - slash.startY) * tailProgress
+    val currentEndX = slash.startX + (slash.endX - slash.startX) * headProgress
+    val currentEndY = slash.startY + (slash.endY - slash.startY) * headProgress
+
+    drawLine(
+        color = slash.color.copy(alpha = alpha * 0.4f),
+        start = androidx.compose.ui.geometry.Offset(currentStartX, currentStartY),
+        end = androidx.compose.ui.geometry.Offset(currentEndX, currentEndY),
+        strokeWidth = 10f,
+        cap = androidx.compose.ui.graphics.StrokeCap.Round
+    )
+
+    drawLine(
+        color = androidx.compose.ui.graphics.Color.White.copy(alpha = alpha * 0.95f),
+        start = androidx.compose.ui.geometry.Offset(currentStartX, currentStartY),
+        end = androidx.compose.ui.geometry.Offset(currentEndX, currentEndY),
+        strokeWidth = 3f,
+        cap = androidx.compose.ui.graphics.StrokeCap.Round
+    )
+}

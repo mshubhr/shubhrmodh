@@ -7,7 +7,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -52,7 +51,6 @@ import com.app.shubhrmodh.assistant.AssistantChatMessage
 import com.app.shubhrmodh.assistant.AssistantSender
 import com.app.shubhrmodh.assistant.PortfolioAssistantEngine
 import com.app.shubhrmodh.components.CustomIcons
-import com.app.shubhrmodh.theme.AndroidBorderDark
 import com.app.shubhrmodh.theme.AndroidCardDark
 import com.app.shubhrmodh.theme.AndroidCardInner
 import com.app.shubhrmodh.theme.AndroidDarkBg
@@ -60,9 +58,16 @@ import com.app.shubhrmodh.theme.AndroidGreenAccent
 import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
 import com.app.shubhrmodh.theme.AndroidSoftGrey
 import com.app.shubhrmodh.theme.AndroidTextWhite
+import com.app.shubhrmodh.theme.BorderWhiteBold
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalLayoutApi::class)
+private val QUICK_PROMPTS = listOf(
+    "💼 Summarize Shubhr's experience",
+    "🛠 What is his primary tech stack?",
+    "🚀 Tell me about FieldSync & ShopFlow",
+    "📩 How can I contact or hire Shubhr?"
+)
+
 @Composable
 fun PortfolioAssistantModal(
     onActionSelected: (AssistantActionTarget) -> Unit,
@@ -74,13 +79,6 @@ fun PortfolioAssistantModal(
     var inputText by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-
-    val quickPrompts = listOf(
-        "💼 Summarize Shubhr's experience",
-        "🛠 What is his primary tech stack?",
-        "🚀 Tell me about FieldSync & ShopFlow",
-        "📩 How can I contact or hire Shubhr?"
-    )
 
     fun sendMessage(text: String) {
         val prompt = text.trim()
@@ -106,7 +104,7 @@ fun PortfolioAssistantModal(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0x99000000))
+            .background(Color(0xCC070A0F))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -116,16 +114,16 @@ fun PortfolioAssistantModal(
     ) {
         Card(
             modifier = Modifier
-                .widthIn(max = 620.dp)
+                .widthIn(max = 640.dp)
                 .fillMaxWidth(0.94f)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = {}
                 )
-                .border(1.dp, AndroidBorderDark, RoundedCornerShape(16.dp)),
+                .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
             colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-            shape = RoundedCornerShape(16.dp)
+            shape = RoundedCornerShape(20.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -133,7 +131,6 @@ fun PortfolioAssistantModal(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Modal Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -141,11 +138,11 @@ fun PortfolioAssistantModal(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(40.dp)
                                 .clip(CircleShape)
                                 .background(AndroidGreenDarkContainer)
                                 .border(1.dp, AndroidGreenAccent, CircleShape),
@@ -155,7 +152,7 @@ fun PortfolioAssistantModal(
                                 imageVector = CustomIcons.Sparkles,
                                 contentDescription = null,
                                 tint = AndroidGreenAccent,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
 
@@ -164,7 +161,7 @@ fun PortfolioAssistantModal(
                                 text = "Portfolio Assistant",
                                 color = AndroidTextWhite,
                                 fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.ExtraBold
                             )
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -180,7 +177,7 @@ fun PortfolioAssistantModal(
                                     text = "Interactive Demo • Rule-based Assistant",
                                     color = AndroidGreenAccent,
                                     fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
                         }
@@ -206,42 +203,48 @@ fun PortfolioAssistantModal(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(1.dp)
-                        .background(AndroidBorderDark)
+                        .background(BorderWhiteBold)
                 )
 
-                // Quick Prompt Chips
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    quickPrompts.forEach { prompt ->
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(AndroidCardInner)
-                                .border(1.dp, AndroidBorderDark, RoundedCornerShape(6.dp))
-                                .clickable { sendMessage(prompt) }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = prompt,
-                                color = AndroidSoftGrey,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Medium
-                            )
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "Suggested Questions",
+                        color = AndroidSoftGrey,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        QUICK_PROMPTS.forEach { prompt ->
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(AndroidCardInner)
+                                    .border(1.dp, BorderWhiteBold, RoundedCornerShape(8.dp))
+                                    .clickable { sendMessage(prompt) }
+                                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = prompt,
+                                    color = AndroidGreenAccent,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
                         }
                     }
                 }
 
-                // Chat Messages List
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(300.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(AndroidDarkBg)
-                        .border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp))
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(14.dp))
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(vertical = 4.dp)
@@ -257,7 +260,6 @@ fun PortfolioAssistantModal(
                     }
                 }
 
-                // Input Bar
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -277,9 +279,9 @@ fun PortfolioAssistantModal(
                         keyboardActions = KeyboardActions(onSend = { sendMessage(inputText) }),
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(AndroidCardInner)
-                            .border(1.dp, AndroidBorderDark, RoundedCornerShape(8.dp))
+                            .border(1.dp, BorderWhiteBold, RoundedCornerShape(12.dp))
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         decorationBox = { innerTextField ->
                             Box {
@@ -298,12 +300,12 @@ fun PortfolioAssistantModal(
                     Box(
                         modifier = Modifier
                             .size(44.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(if (inputText.isNotBlank()) AndroidGreenAccent else AndroidCardInner)
                             .border(
                                 1.dp,
-                                if (inputText.isNotBlank()) AndroidGreenAccent else AndroidBorderDark,
-                                RoundedCornerShape(8.dp)
+                                if (inputText.isNotBlank()) AndroidGreenAccent else BorderWhiteBold,
+                                RoundedCornerShape(12.dp)
                             )
                             .clickable(enabled = inputText.isNotBlank()) {
                                 sendMessage(inputText)
@@ -313,7 +315,7 @@ fun PortfolioAssistantModal(
                         Icon(
                             imageVector = CustomIcons.ArrowRight,
                             contentDescription = "Send",
-                            tint = if (inputText.isNotBlank()) Color(0xFF0B0F0D) else AndroidSoftGrey,
+                            tint = if (inputText.isNotBlank()) Color(0xFF070A0F) else AndroidSoftGrey,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -339,24 +341,24 @@ private fun AssistantChatMessageBubble(
                 .widthIn(max = 440.dp)
                 .clip(
                     RoundedCornerShape(
-                        topStart = 12.dp,
-                        topEnd = 12.dp,
-                        bottomStart = if (isUser) 12.dp else 2.dp,
-                        bottomEnd = if (isUser) 2.dp else 12.dp
+                        topStart = 14.dp,
+                        topEnd = 14.dp,
+                        bottomStart = if (isUser) 14.dp else 4.dp,
+                        bottomEnd = if (isUser) 4.dp else 14.dp
                     )
                 )
                 .background(if (isUser) AndroidGreenDarkContainer else AndroidCardInner)
                 .border(
                     1.dp,
-                    if (isUser) AndroidGreenAccent else AndroidBorderDark,
+                    if (isUser) AndroidGreenAccent else BorderWhiteBold,
                     RoundedCornerShape(
-                        topStart = 12.dp,
-                        topEnd = 12.dp,
-                        bottomStart = if (isUser) 12.dp else 2.dp,
-                        bottomEnd = if (isUser) 2.dp else 12.dp
+                        topStart = 14.dp,
+                        topEnd = 14.dp,
+                        bottomStart = if (isUser) 14.dp else 4.dp,
+                        bottomEnd = if (isUser) 4.dp else 14.dp
                     )
                 )
-                .padding(12.dp),
+                .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
@@ -370,9 +372,9 @@ private fun AssistantChatMessageBubble(
             if (!isUser && message.actionLabel != null && message.actionTarget != null) {
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(AndroidCardDark)
-                        .border(1.dp, AndroidGreenAccent, RoundedCornerShape(6.dp))
+                        .border(1.dp, AndroidGreenAccent, RoundedCornerShape(8.dp))
                         .clickable { onActionClick(message.actionTarget) }
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,

@@ -3,6 +3,7 @@ package com.app.shubhrmodh.components.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -27,12 +30,12 @@ import androidx.compose.ui.unit.sp
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.motion.MotionCollapsingHeader
 import com.app.shubhrmodh.data.PortfolioRepository
-import com.app.shubhrmodh.theme.BorderWhite
+import com.app.shubhrmodh.theme.AndroidCardDark
+import com.app.shubhrmodh.theme.AndroidDarkBg
+import com.app.shubhrmodh.theme.AndroidGreenAccent
+import com.app.shubhrmodh.theme.AndroidSoftGrey
+import com.app.shubhrmodh.theme.AndroidTextWhite
 import com.app.shubhrmodh.theme.BorderWhiteBold
-import com.app.shubhrmodh.theme.PureBlack
-import com.app.shubhrmodh.theme.PureWhite
-import com.app.shubhrmodh.theme.White08
-import com.app.shubhrmodh.theme.White70
 
 @Composable
 fun ExperienceScreen(
@@ -45,7 +48,7 @@ fun ExperienceScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(PureBlack)
+            .background(AndroidDarkBg)
     ) {
         MotionCollapsingHeader(
             title = "Work History",
@@ -59,18 +62,18 @@ fun ExperienceScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             experiences.forEach { exp ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, BorderWhite, RoundedCornerShape(16.dp)),
-                    colors = CardDefaults.cardColors(containerColor = White08),
-                    shape = RoundedCornerShape(16.dp)
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
+                    colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Column(modifier = Modifier.padding(18.dp)) {
+                    Column(modifier = Modifier.padding(20.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -79,55 +82,61 @@ fun ExperienceScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = exp.role,
-                                    color = PureWhite,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold
+                                    color = AndroidTextWhite,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.ExtraBold
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = "${exp.company} • ${exp.location}",
-                                    color = White70,
-                                    fontSize = 13.sp
+                                    color = AndroidGreenAccent,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
-                            Text(
-                                text = exp.period,
-                                color = PureWhite,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = FontFamily.Monospace,
+                            Box(
                                 modifier = Modifier
-                                    .border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
-                            )
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF1E293B))
+                                    .border(1.dp, BorderWhiteBold, RoundedCornerShape(8.dp))
+                                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                            ) {
+                                Text(
+                                    text = exp.period,
+                                    color = AndroidSoftGrey,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                            }
                         }
 
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
                         exp.bullets.forEach { bullet ->
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 3.dp),
+                                    .padding(vertical = 4.dp),
                                 verticalAlignment = Alignment.Top
                             ) {
                                 Text(
-                                    text = "•",
-                                    color = PureWhite,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(end = 8.dp)
+                                    text = "⚡",
+                                    color = AndroidGreenAccent,
+                                    fontSize = 11.sp,
+                                    modifier = Modifier.padding(end = 8.dp, top = 2.dp)
                                 )
                                 Text(
                                     text = bullet,
-                                    color = White70,
-                                    fontSize = 12.sp,
-                                    lineHeight = 18.sp
+                                    color = AndroidTextWhite,
+                                    fontSize = 13.sp,
+                                    lineHeight = 20.sp,
+                                    fontWeight = FontWeight.Medium
                                 )
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -135,15 +144,20 @@ fun ExperienceScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             exp.tags.forEach { tag ->
-                                Text(
-                                    text = tag,
-                                    color = PureBlack,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
+                                Box(
                                     modifier = Modifier
-                                        .background(PureWhite, RoundedCornerShape(4.dp))
-                                        .padding(horizontal = 7.dp, vertical = 3.dp)
-                                )
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(Color(0xFF1E293B))
+                                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
+                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                ) {
+                                    Text(
+                                        text = tag,
+                                        color = AndroidSoftGrey,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
                             }
                         }
                     }

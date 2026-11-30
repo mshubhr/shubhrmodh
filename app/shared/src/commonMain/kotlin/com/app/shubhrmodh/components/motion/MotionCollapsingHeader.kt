@@ -23,16 +23,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.shubhrmodh.components.CustomIcons
+import com.app.shubhrmodh.theme.AndroidBorderDark
+import com.app.shubhrmodh.theme.AndroidGreenAccent
+import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
+import com.app.shubhrmodh.theme.AndroidSoftGrey
+import com.app.shubhrmodh.theme.AndroidTextWhite
 import com.app.shubhrmodh.theme.BorderWhite
-import com.app.shubhrmodh.theme.PureBlack
-import com.app.shubhrmodh.theme.PureWhite
-import com.app.shubhrmodh.theme.White08
-import com.app.shubhrmodh.theme.White70
+import com.app.shubhrmodh.theme.BorderWhiteBold
 
 @Composable
 fun MotionCollapsingHeader(
@@ -50,21 +53,21 @@ fun MotionCollapsingHeader(
     val progress by animateFloatAsState(targetValue = rawProgress, label = "MotionProgress")
 
     val headerHeight = (120 - (progress * 56)).dp
-    val titleFontSize = (26 - (progress * 8)).sp
+    val titleFontSize = (24 - (progress * 7)).sp
     val subtitleAlpha = (1f - (progress * 1.5f)).coerceIn(0f, 1f)
-    val iconSize = (40 - (progress * 14)).dp
+    val iconSize = (42 - (progress * 14)).dp
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(headerHeight)
-            .background(PureBlack)
+            .background(Color(0xF5070A0F))
             .border(
-                width = if (progress > 0.4f) 1.dp else 0.dp,
-                color = if (progress > 0.4f) BorderWhite else PureBlack,
-                shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+                width = 1.dp,
+                color = if (progress > 0.2f) BorderWhiteBold else AndroidBorderDark,
+                shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
             )
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 20.dp, vertical = 10.dp),
         contentAlignment = Alignment.CenterStart
     ) {
         Row(
@@ -75,70 +78,74 @@ fun MotionCollapsingHeader(
                 IconButton(
                     onClick = onBack,
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(38.dp)
                         .clip(CircleShape)
-                        .background(White08)
+                        .background(Color(0xFF1E293B))
+                        .border(1.dp, BorderWhite, CircleShape)
                 ) {
                     Icon(
                         imageVector = CustomIcons.ArrowBack,
                         contentDescription = "Navigate Back",
-                        tint = PureWhite,
-                        modifier = Modifier.size(20.dp)
+                        tint = AndroidTextWhite,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(12.dp))
             }
 
             Box(
                 modifier = Modifier
                     .size(iconSize)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(PureWhite),
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AndroidGreenDarkContainer)
+                    .border(1.dp, AndroidGreenAccent, RoundedCornerShape(12.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = PureBlack,
-                    modifier = Modifier.size(iconSize * 0.55f)
+                    tint = AndroidGreenAccent,
+                    modifier = Modifier.size(iconSize * 0.52f)
                 )
             }
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = PureWhite,
+                    color = AndroidTextWhite,
                     fontSize = titleFontSize,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.ExtraBold,
                     maxLines = 1
                 )
 
                 if (subtitleAlpha > 0.05f) {
+                    Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = subtitle,
-                        color = White70,
+                        color = AndroidSoftGrey,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Normal,
+                        fontWeight = FontWeight.Medium,
                         modifier = Modifier.alpha(subtitleAlpha),
                         maxLines = 1
                     )
                 }
             }
 
-            if (actionIcon != null && onActionClick != null) {
+            if (actionIcon != null && (onActionClick != null)) {
                 IconButton(
                     onClick = onActionClick,
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(38.dp)
                         .clip(CircleShape)
-                        .background(White08)
+                        .background(Color(0xFF1E293B))
+                        .border(1.dp, BorderWhite, CircleShape)
                 ) {
                     Icon(
                         imageVector = actionIcon,
                         contentDescription = "Action",
-                        tint = PureWhite,
+                        tint = AndroidTextWhite,
                         modifier = Modifier.size(18.dp)
                     )
                 }

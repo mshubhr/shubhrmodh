@@ -62,7 +62,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -92,6 +91,7 @@ import com.app.shubhrmodh.theme.AndroidGreenAccent
 import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
 import com.app.shubhrmodh.theme.AndroidSoftGrey
 import com.app.shubhrmodh.theme.AndroidTextWhite
+import com.app.shubhrmodh.theme.BorderWhiteBold
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -104,7 +104,6 @@ private enum class PortfolioSection(val index: Int) {
 
 @Composable
 fun WebPortfolioScreen(
-    onToggleLauncherMode: (() -> Unit)? = null
 ) {
     val state = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -131,10 +130,7 @@ fun WebPortfolioScreen(
         Column(modifier = Modifier.fillMaxSize()) {
             PortfolioNav(
                 activeSection = activeSection,
-                onSelect = goTo,
-                onHome = { showCompanyModal = true },
-                onOpenAi = { showAiModal = true },
-                onToggleLauncherMode = onToggleLauncherMode
+                onSelect = goTo
             )
             LazyColumn(
                 state = state,
@@ -143,9 +139,8 @@ fun WebPortfolioScreen(
             ) {
                 item(key = "hero") {
                     HeroSection(
-                        reduceMotion = reduceMotion,
-                        onProjects = { goTo(PortfolioSection.SelectedWork) },
-                        onContact = { goTo(PortfolioSection.AboutContact) })
+                        reduceMotion = reduceMotion
+                    )
                 }
                 item(key = "projects") {
                     SelectedWorkSection(
@@ -163,31 +158,6 @@ fun WebPortfolioScreen(
                 item(key = "about_contact") {
                     AboutAndContactSection(openUri = uriHandler::openUri)
                 }
-            }
-        }
-
-        Box(
-            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp)
-                .clip(RoundedCornerShape(24.dp)).background(AndroidGreenDarkContainer)
-                .border(1.dp, AndroidGreenAccent, RoundedCornerShape(24.dp))
-                .clickable { showAiModal = true }.padding(horizontal = 16.dp, vertical = 12.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = CustomIcons.Sparkles,
-                    contentDescription = null,
-                    tint = AndroidGreenAccent,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = "Ask Assistant ✨",
-                    color = AndroidGreenAccent,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
-                )
             }
         }
 
@@ -212,10 +182,7 @@ fun WebPortfolioScreen(
 @Composable
 private fun PortfolioNav(
     activeSection: PortfolioSection,
-    onSelect: (PortfolioSection) -> Unit,
-    onHome: () -> Unit,
-    onOpenAi: () -> Unit,
-    onToggleLauncherMode: (() -> Unit)? = null
+    onSelect: (PortfolioSection) -> Unit
 ) {
     BoxWithConstraints(
         Modifier.fillMaxWidth().background(AndroidDarkBg)
@@ -231,44 +198,13 @@ private fun PortfolioNav(
             val logoInteraction = remember { MutableInteractionSource() }
             val isLogoHovered by logoInteraction.collectIsHoveredAsState()
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(
-                    role = Role.Button,
-                    interactionSource = logoInteraction,
-                    indication = null,
-                    onClick = onHome
-                ).padding(horizontal = 4.dp, vertical = 2.dp)
-                    .semantics { contentDescription = "Shubhr Modh home" }) {
-                Text(
-                    text = "SHUBHR MODH",
-                    color = if (isLogoHovered) AndroidGreenAccent else AndroidTextWhite,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.3).sp
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.clip(RoundedCornerShape(20.dp))
-                        .background(AndroidGreenDarkContainer).border(
-                            1.dp,
-                            if (isLogoHovered) AndroidGreenAccent else Color.Transparent,
-                            RoundedCornerShape(20.dp)
-                        ).padding(horizontal = 10.dp, vertical = 4.dp)
-                ) {
-                    Box(
-                        Modifier.size(6.dp).clip(CircleShape).background(AndroidGreenAccent)
-                    )
-                    Text(
-                        text = "Available for opportunities",
-                        color = AndroidGreenAccent,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-            }
+            Text(
+                text = "SHUBHR MODH",
+                color = if (isLogoHovered) AndroidGreenAccent else AndroidTextWhite,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.3).sp
+            )
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -300,74 +236,6 @@ private fun PortfolioNav(
                         Box(
                             Modifier.width(16.dp).height(2.dp)
                                 .background(if (isActive || isLinkHovered) AndroidGreenAccent else Color.Transparent)
-                        )
-                    }
-                }
-
-                val aiInteraction = remember { MutableInteractionSource() }
-                val isAiHovered by aiInteraction.collectIsHoveredAsState()
-
-                Row(
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp))
-                        .background(if (isAiHovered) AndroidGreenDarkContainer else AndroidCardDark)
-                        .border(
-                            1.dp,
-                            if (isAiHovered) AndroidGreenAccent else AndroidBorderDark,
-                            RoundedCornerShape(8.dp)
-                        ).clickable(
-                            role = Role.Button,
-                            interactionSource = aiInteraction,
-                            indication = null,
-                            onClick = onOpenAi
-                        ).padding(horizontal = 12.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        text = if (compact) "Ask Assistant" else "Ask Assistant ✨",
-                        color = if (isAiHovered) AndroidGreenAccent else AndroidTextWhite,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Icon(
-                        imageVector = CustomIcons.Sparkles,
-                        contentDescription = null,
-                        tint = AndroidGreenAccent,
-                        modifier = Modifier.size(13.dp)
-                    )
-                }
-
-                if (onToggleLauncherMode != null) {
-                    val simInteraction = remember { MutableInteractionSource() }
-                    val isSimHovered by simInteraction.collectIsHoveredAsState()
-
-                    Row(
-                        modifier = Modifier.clip(RoundedCornerShape(8.dp))
-                            .background(if (isSimHovered) AndroidGreenDarkContainer else AndroidCardDark)
-                            .border(
-                                1.dp,
-                                if (isSimHovered) AndroidGreenAccent else AndroidBorderDark,
-                                RoundedCornerShape(8.dp)
-                            ).clickable(
-                                role = Role.Button,
-                                interactionSource = simInteraction,
-                                indication = null,
-                                onClick = onToggleLauncherMode
-                            ).padding(horizontal = 12.dp, vertical = 7.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = if (compact) "Simulator" else "Android Simulator",
-                            color = if (isSimHovered) AndroidGreenAccent else AndroidTextWhite,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Icon(
-                            imageVector = CustomIcons.Sparkles,
-                            contentDescription = null,
-                            tint = AndroidGreenAccent,
-                            modifier = Modifier.size(13.dp)
                         )
                     }
                 }
@@ -606,9 +474,17 @@ private fun StyledTextInput(
         })
 }
 
+private val HERO_TECH_STACK = listOf(
+    "Kotlin",
+    "Jetpack Compose",
+    "Kotlin Multiplatform",
+    "Navigation 3",
+    "MVVM & Clean Architecture"
+)
+
 @Composable
 private fun HeroSection(
-    reduceMotion: Boolean, onProjects: () -> Unit, onContact: () -> Unit
+    reduceMotion: Boolean
 ) {
     BoxWithConstraints(
         Modifier.fillMaxWidth().background(AndroidDarkBg)
@@ -661,14 +537,7 @@ private fun HeroSection(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.padding(top = 4.dp)
                         ) {
-                            val techStack = listOf(
-                                "Kotlin",
-                                "Jetpack Compose",
-                                "Kotlin Multiplatform",
-                                "Navigation 3",
-                                "MVVM & Clean Architecture"
-                            )
-                            techStack.forEach { tech ->
+                            HERO_TECH_STACK.forEach { tech ->
                                 Box(
                                     modifier = Modifier.clip(RoundedCornerShape(6.dp))
                                         .background(AndroidCardDark)
@@ -683,31 +552,6 @@ private fun HeroSection(
                                     )
                                 }
                             }
-                        }
-
-                        Spacer(Modifier.height(4.dp))
-
-                        val uriHandler = LocalUriHandler.current
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            PrimaryButton(
-                                label = "Contact Me ✨", onClick = onContact
-                            )
-                            SecondaryButton(
-                                label = "View GitHub",
-                                icon = CustomIcons.ArrowUpRight,
-                                onClick = { uriHandler.openUri(PortfolioRepository.contact.githubUrl) })
-                            SecondaryButton(
-                                label = "Download Resume",
-                                icon = CustomIcons.ArrowUpRight,
-                                onClick = { uriHandler.openUri(PortfolioRepository.contact.portfolioUrl) })
-                            SecondaryButton(
-                                label = "Explore Projects",
-                                icon = CustomIcons.ArrowRight,
-                                onClick = onProjects
-                            )
                         }
                     }
                 } else {
@@ -748,14 +592,7 @@ private fun HeroSection(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier.padding(top = 4.dp)
                             ) {
-                                val techStack = listOf(
-                                    "Kotlin",
-                                    "Jetpack Compose",
-                                    "Kotlin Multiplatform",
-                                    "Navigation 3",
-                                    "MVVM & Clean Architecture"
-                                )
-                                techStack.forEach { tech ->
+                                HERO_TECH_STACK.forEach { tech ->
                                     Box(
                                         modifier = Modifier.clip(RoundedCornerShape(6.dp))
                                             .background(AndroidCardDark).border(
@@ -770,31 +607,6 @@ private fun HeroSection(
                                         )
                                     }
                                 }
-                            }
-
-                            Spacer(Modifier.height(8.dp))
-
-                            val uriHandler = LocalUriHandler.current
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                PrimaryButton(
-                                    label = "Contact Me ✨", onClick = onContact
-                                )
-                                SecondaryButton(
-                                    label = "View GitHub",
-                                    icon = CustomIcons.ArrowUpRight,
-                                    onClick = { uriHandler.openUri(PortfolioRepository.contact.githubUrl) })
-                                SecondaryButton(
-                                    label = "Download Resume",
-                                    icon = CustomIcons.ArrowUpRight,
-                                    onClick = { uriHandler.openUri(PortfolioRepository.contact.portfolioUrl) })
-                                SecondaryButton(
-                                    label = "Explore Projects",
-                                    icon = CustomIcons.ArrowRight,
-                                    onClick = onProjects
-                                )
                             }
                         }
 
@@ -843,7 +655,7 @@ private fun CinematicZoroStage(
                     while (true) {
                         val event = awaitPointerEvent()
                         val position = event.changes.firstOrNull()?.position
-                        if (position != null && size.width > 0 && size.height > 0) {
+                        if (position != null && (size.width > 0 && size.height > 0)) {
                             val normX = ((position.x / size.width.toFloat()) - 0.5f).coerceIn(
                                 -0.5f, 0.5f
                             ) * 2f
@@ -956,62 +768,12 @@ private fun PrimaryButton(
 }
 
 @Composable
-private fun SecondaryButton(
-    label: String = "Get in touch",
-    icon: androidx.compose.ui.graphics.vector.ImageVector? = CustomIcons.ArrowUpRight,
-    onClick: () -> Unit
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val isHovered by interactionSource.collectIsHoveredAsState()
-    val bgColor by animateColorAsState(
-        targetValue = if (isHovered) AndroidGreenDarkContainer else AndroidCardDark,
-        animationSpec = tween(durationMillis = 180),
-        label = "SecondaryBtnBg"
-    )
-    val borderColor by animateColorAsState(
-        targetValue = if (isHovered) AndroidGreenAccent else AndroidBorderDark,
-        animationSpec = tween(durationMillis = 180),
-        label = "SecondaryBtnBorder"
-    )
-    val contentColor by animateColorAsState(
-        targetValue = if (isHovered) AndroidGreenAccent else AndroidTextWhite,
-        animationSpec = tween(durationMillis = 180),
-        label = "SecondaryBtnText"
-    )
-
-    Row(
-        modifier = Modifier.hoverScale(isHovered, scale = 1.03f).pressScale(interactionSource)
-            .clip(RoundedCornerShape(8.dp)).background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(8.dp)).clickable(
-                role = Role.Button,
-                interactionSource = interactionSource,
-                indication = null,
-                onClick = onClick
-            ).padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Text(
-            text = label, color = contentColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
-        )
-        if (icon != null) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(15.dp)
-            )
-        }
-    }
-}
-
-@Composable
 private fun SelectedWorkSection(
     projects: List<ProjectItem>, reduceMotion: Boolean, openUri: (String) -> Unit
 ) {
     SectionContainer(
         eyebrow = "01 — FEATURED ENGINEERING PROJECTS",
-        title = "Real-world production systems and mobile apps."
+        title = "Mobile apps."
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
             projects.forEachIndexed { index, project ->
@@ -1607,57 +1369,69 @@ private fun ExperienceSection() {
 private fun ExperienceCard(item: ExperienceItem) {
     Card(
         modifier = Modifier.fillMaxWidth()
-            .border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp)),
+            .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
         colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(20.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = item.role,
                         color = AndroidTextWhite,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.ExtraBold
                     )
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(3.dp))
                     Text(
                         text = "${item.company}  •  ${item.location}",
-                        color = AndroidSoftGrey,
+                        color = AndroidGreenAccent,
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
-                Text(
-                    text = item.period,
-                    color = AndroidGreenAccent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clip(RoundedCornerShape(6.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
                         .background(AndroidGreenDarkContainer)
+                        .border(1.dp, AndroidGreenAccent, RoundedCornerShape(8.dp))
                         .padding(horizontal = 10.dp, vertical = 5.dp)
-                )
+                ) {
+                    Text(
+                        text = item.period,
+                        color = AndroidGreenAccent,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                    )
+                }
             }
 
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item.bullets.forEach { bullet ->
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.Top
                     ) {
-                        Text("•", color = AndroidGreenAccent, fontSize = 14.sp)
+                        Text(
+                            "⚡",
+                            color = AndroidGreenAccent,
+                            fontSize = 11.sp,
+                            modifier = Modifier.padding(top = 3.dp)
+                        )
                         Text(
                             text = bullet,
                             color = AndroidTextWhite,
                             fontSize = 14.sp,
-                            lineHeight = 21.sp
+                            lineHeight = 22.sp,
+                            fontWeight = FontWeight.Medium
                         )
                     }
                 }
@@ -1670,16 +1444,16 @@ private fun ExperienceCard(item: ExperienceItem) {
             ) {
                 item.tags.forEach { tag ->
                     Box(
-                        modifier = Modifier.clip(RoundedCornerShape(4.dp))
+                        modifier = Modifier.clip(RoundedCornerShape(6.dp))
                             .background(AndroidCardInner)
-                            .border(1.dp, AndroidBorderDark, RoundedCornerShape(4.dp))
+                            .border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
                             .padding(horizontal = 9.dp, vertical = 4.dp)
                     ) {
                         Text(
                             text = tag,
                             color = AndroidSoftGrey,
                             fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
@@ -1692,7 +1466,7 @@ private fun ExperienceCard(item: ExperienceItem) {
 private fun TechnicalSkillsSection() {
     val categories = PortfolioRepository.skillCategories
     SectionContainer(
-        eyebrow = "03 — TECHNICAL SKILLS", title = "Tools I work with."
+        eyebrow = "03 — TECHNICAL SKILLS", title = "Tools & Infrastructure I work with."
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val compact = maxWidth < 680.dp
@@ -1731,35 +1505,36 @@ private fun SkillCategoryCard(
 ) {
     Card(
         modifier = modifier.fillMaxWidth()
-            .border(1.dp, AndroidBorderDark, RoundedCornerShape(12.dp)),
+            .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
         colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(20.dp)
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth().padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = category.title,
+                text = category.title.uppercase(),
                 color = AndroidGreenAccent,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp
             )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 category.skills.forEach { skill ->
                     Box(
-                        modifier = Modifier.clip(RoundedCornerShape(6.dp))
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp))
                             .background(AndroidCardInner)
-                            .border(1.dp, AndroidBorderDark, RoundedCornerShape(6.dp))
-                            .padding(horizontal = 10.dp, vertical = 5.dp)
+                            .border(1.dp, BorderWhiteBold, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Text(
                             text = skill,
                             color = AndroidTextWhite,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.Medium
                         )
                     }
@@ -1938,6 +1713,31 @@ private fun ContactCard(
                 fontSize = 14.sp,
                 lineHeight = 22.sp
             )
+
+            // Career Availability & Target Box
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(AndroidCardInner)
+                    .border(1.dp, AndroidBorderDark, RoundedCornerShape(8.dp))
+                    .padding(14.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(text = "Salary Target", color = AndroidSoftGrey, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = "6–8 LPA", color = AndroidGreenAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(text = "Work Mode", color = AndroidSoftGrey, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = "Fully Remote", color = AndroidGreenAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(text = "Availability", color = AndroidSoftGrey, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = "30 Days", color = AndroidGreenAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                }
+            }
 
             val mailInteraction = remember { MutableInteractionSource() }
             val isMailHovered by mailInteraction.collectIsHoveredAsState()

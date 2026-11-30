@@ -52,12 +52,12 @@ import com.app.shubhrmodh.components.motion.pressScale
 import com.app.shubhrmodh.data.PortfolioRepository
 import com.app.shubhrmodh.navigation.NavKey
 import com.app.shubhrmodh.theme.BorderWhite
-import com.app.shubhrmodh.theme.CobaltBlue
 import com.app.shubhrmodh.theme.PortfolioTheme
 import com.app.shubhrmodh.theme.PureWhite
 import com.app.shubhrmodh.theme.White08
 import com.app.shubhrmodh.theme.White15
 import com.app.shubhrmodh.theme.White50
+import com.app.shubhrmodh.theme.White70
 import kotlinx.coroutines.launch
 
 @Composable
@@ -78,14 +78,14 @@ fun AndroidHomeScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xCC000000))
+                .background(Color(0xF0070A0F))
                 .padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 12.dp),
+                    .padding(bottom = 14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -96,8 +96,8 @@ fun AndroidHomeScreen(
                     Row(
                         modifier = Modifier
                             .clip(RoundedCornerShape(20.dp))
-                            .background(Color(0xFF183325))
-                            .border(1.dp, Color(0xFF2ECC71), RoundedCornerShape(20.dp))
+                            .background(Color(0xFF0D3322))
+                            .border(1.dp, Color(0xFF00E676), RoundedCornerShape(20.dp))
                             .clickable(role = Role.Button) { showAiModal = true }
                             .padding(horizontal = 12.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -106,12 +106,12 @@ fun AndroidHomeScreen(
                         Icon(
                             imageVector = CustomIcons.Sparkles,
                             contentDescription = "Open Portfolio Assistant",
-                            tint = Color(0xFF2ECC71),
+                            tint = Color(0xFF00E676),
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = "Ask Assistant ✨",
-                            color = Color(0xFF2ECC71),
+                            color = Color(0xFF00E676),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -120,34 +120,46 @@ fun AndroidHomeScreen(
                     Row(
                         modifier = Modifier
                             .clip(RoundedCornerShape(20.dp))
-                            .background(CobaltBlue)
+                            .background(Color(0xFF1E293B))
+                            .border(1.dp, Color(0xFF3B82F6), RoundedCornerShape(20.dp))
                             .clickable(role = Role.Button, onClick = onBackToPortfolio)
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                            .padding(horizontal = 14.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Icon(
                             imageVector = CustomIcons.ArrowBack,
                             contentDescription = "Exit to Portfolio Website",
-                            tint = Color.White,
-                            modifier = Modifier.size(16.dp)
+                            tint = Color(0xFF3B82F6),
+                            modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = "Exit Simulator",
-                            color = Color.White,
+                            color = Color(0xFFF8FAFC),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
                 }
 
-                Text(
-                    text = "ANDROID OS",
-                    color = White50,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(Color(0xFF00E676))
+                    )
+                    Text(
+                        text = "ANDROID 15",
+                        color = Color(0xFF94A3B8),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.sp
+                    )
+                }
             }
 
             Column(
@@ -169,15 +181,16 @@ fun AndroidHomeScreen(
                         Text(
                             text = contact.name,
                             color = PureWhite,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.ExtraBold
                         )
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "2+ Yrs Exp • ${contact.title}",
                         color = White50,
-                        fontSize = 12.sp
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium
                     )
                 }
 
@@ -186,8 +199,8 @@ fun AndroidHomeScreen(
                         .fillMaxWidth()
                         .height(48.dp)
                         .clip(RoundedCornerShape(24.dp))
-                        .background(White08)
-                        .border(1.dp, BorderWhite, RoundedCornerShape(24.dp))
+                        .background(Color(0xFF0F172A))
+                        .border(1.dp, Color(0xFF334155), RoundedCornerShape(24.dp))
                         .clickable(role = Role.Button) { onNavigate(NavKey.Projects) }
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -196,7 +209,7 @@ fun AndroidHomeScreen(
                     Icon(
                         imageVector = CustomIcons.Search,
                         contentDescription = "Search",
-                        tint = PureWhite,
+                        tint = Color(0xFF00E676),
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
@@ -209,19 +222,21 @@ fun AndroidHomeScreen(
 
                 Spacer(modifier = Modifier.height(28.dp))
 
-                val appList = listOf(
-                    LauncherAppItem("Assistant", CustomIcons.Sparkles) { showAiModal = true },
-                    LauncherAppItem("Exit to Web", CustomIcons.ArrowBack, onBackToPortfolio),
-                    LauncherAppItem("About", CustomIcons.School) { onNavigate(NavKey.About) },
-                    LauncherAppItem("Experience", CustomIcons.Work) { onNavigate(NavKey.Experience) },
-                    LauncherAppItem("Projects", CustomIcons.Code) { onNavigate(NavKey.Projects) },
-                    LauncherAppItem("Skills", CustomIcons.Sparkles) { onNavigate(NavKey.Skills) },
-                    LauncherAppItem("Honors", CustomIcons.Trophy) { onNavigate(NavKey.Achievements) },
-                    LauncherAppItem("Dialer", CustomIcons.Phone) { onNavigate(NavKey.Contact) },
-                    LauncherAppItem("GitHub", CustomIcons.GitHub) { uriHandler.openUri(contact.githubUrl) },
-                    LauncherAppItem("LinkedIn", CustomIcons.LinkedIn) { uriHandler.openUri(contact.linkedinUrl) },
-                    LauncherAppItem("Email", CustomIcons.Mail) { uriHandler.openUri("mailto:${contact.email}") }
-                )
+                val appList = remember(contact) {
+                    listOf(
+                        LauncherAppItem("Assistant", CustomIcons.Sparkles) { showAiModal = true },
+                        LauncherAppItem("Exit Web", CustomIcons.ArrowBack, onBackToPortfolio),
+                        LauncherAppItem("About", CustomIcons.School) { onNavigate(NavKey.About) },
+                        LauncherAppItem("Experience", CustomIcons.Work) { onNavigate(NavKey.Experience) },
+                        LauncherAppItem("Projects", CustomIcons.Code) { onNavigate(NavKey.Projects) },
+                        LauncherAppItem("Skills", CustomIcons.Sparkles) { onNavigate(NavKey.Skills) },
+                        LauncherAppItem("Honors", CustomIcons.Trophy) { onNavigate(NavKey.Achievements) },
+                        LauncherAppItem("Dialer", CustomIcons.Phone) { onNavigate(NavKey.Contact) },
+                        LauncherAppItem("GitHub", CustomIcons.GitHub) { uriHandler.openUri(contact.githubUrl) },
+                        LauncherAppItem("LinkedIn", CustomIcons.LinkedIn) { uriHandler.openUri(contact.linkedinUrl) },
+                        LauncherAppItem("Email", CustomIcons.Mail) { uriHandler.openUri("mailto:${contact.email}") }
+                    )
+                }
 
                 appList.chunked(4).forEach { rowApps ->
                     Row(
@@ -436,8 +451,8 @@ fun AndroidAppIcon(app: LauncherAppItem) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width(68.dp)
-            .hoverScale(isHovered, scale = 1.06f)
+            .width(72.dp)
+            .hoverScale(isHovered, scale = 1.08f)
             .pressScale(interactionSource)
             .clickable(
                 role = Role.Button,
@@ -450,25 +465,29 @@ fun AndroidAppIcon(app: LauncherAppItem) {
     ) {
         Box(
             modifier = Modifier
-                .size(54.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(if (isHovered) Color(0x33FFFFFF) else White15)
-                .border(1.dp, BorderWhite, RoundedCornerShape(16.dp)),
+                .size(56.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(if (isHovered) Color(0xFF1E293B) else Color(0xFF0F172A))
+                .border(
+                    1.dp,
+                    if (isHovered) Color(0xFF00E676) else Color(0xFF334155),
+                    RoundedCornerShape(18.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = app.icon,
                 contentDescription = null,
-                tint = PureWhite,
+                tint = if (isHovered) Color(0xFF00E676) else PureWhite,
                 modifier = Modifier.size(24.dp)
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
         Text(
             text = app.name,
-            color = PureWhite,
+            color = if (isHovered) PureWhite else White70,
             fontSize = 11.sp,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             maxLines = 1
         )

@@ -65,6 +65,12 @@ class PortfolioUnitTest {
         val contactResponse = PortfolioAssistantEngine.generateResponse("contact")
         assertEquals(AssistantSender.Assistant, contactResponse.sender)
         assertTrue(contactResponse.text.contains("modhshubhr53@gmail.com"))
+
+        val eduResponse = PortfolioAssistantEngine.generateResponse("education")
+        assertEquals(AssistantSender.Assistant, eduResponse.sender)
+
+        val hireResponse = PortfolioAssistantEngine.generateResponse("hire")
+        assertEquals(AssistantSender.Assistant, hireResponse.sender)
     }
 
     @Test
@@ -79,5 +85,13 @@ class PortfolioUnitTest {
 
         backStack.pop()
         assertEquals(NavKey.WebPortfolio, backStack.current)
+    }
+
+    @Test
+    fun testPortfolioRepositoryItems() {
+        assertTrue(PortfolioRepository.projects.isNotEmpty())
+        assertTrue(PortfolioRepository.experiences.isNotEmpty())
+        assertTrue(PortfolioRepository.skillCategories.isNotEmpty())
+        assertTrue(PortfolioRepository.achievements.isNotEmpty())
     }
 }

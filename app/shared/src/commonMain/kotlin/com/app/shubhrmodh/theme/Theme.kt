@@ -9,19 +9,19 @@ import androidx.compose.ui.graphics.Color
 
 val LocalDarkTheme = staticCompositionLocalOf { true }
 
-val AndroidDarkBg = Color(0xFF0B0F0D)
-val AndroidCardDark = Color(0xFF121714)
-val AndroidCardInner = Color(0xFF1A211D)
-val AndroidTextWhite = Color(0xFFF0F2F0)
-val AndroidGreenAccent = Color(0xFF3DDC84)
-val AndroidGreenDarkContainer = Color(0xFF183325)
-val AndroidSoftGrey = Color(0xFF9EA6A1)
-val AndroidBorderDark = Color(0xFF233028)
+val AndroidDarkBg = Color(0xFF070A0F)
+val AndroidCardDark = Color(0xFF0F172A)
+val AndroidCardInner = Color(0xFF162032)
+val AndroidTextWhite = Color(0xFFF8FAFC)
+val AndroidGreenAccent = Color(0xFF00E676)
+val AndroidGreenDarkContainer = Color(0xFF0D3322)
+val AndroidSoftGrey = Color(0xFF94A3B8)
+val AndroidBorderDark = Color(0xFF1E293B)
 
 val WarmOffWhite = AndroidDarkBg
 val PureCardWhite = AndroidCardDark
 val DeepCharcoal = AndroidTextWhite
-val CobaltBlue = AndroidGreenAccent
+val CobaltBlue = Color(0xFF3B82F6)
 val SoftGrey = AndroidSoftGrey
 val SubtleBorderColor = AndroidBorderDark
 val AccentBlueLight = AndroidGreenDarkContainer
@@ -36,25 +36,25 @@ val PureWhite: Color
     @Composable get() = AndroidTextWhite
 
 val White90: Color
-    @Composable get() = Color(0xE6F0F2F0)
+    @Composable get() = Color(0xFDF8FAFC)
 
 val White70: Color
     @Composable get() = AndroidSoftGrey
 
 val White50: Color
-    @Composable get() = Color(0x809EA6A1)
+    @Composable get() = Color(0x9994A3B8)
 
 val White30: Color
-    @Composable get() = Color(0x4D9EA6A1)
+    @Composable get() = Color(0x4D94A3B8)
 
 val White15: Color
-    @Composable get() = AndroidBorderDark
+    @Composable get() = Color(0xFF1E293B)
 
 val White08: Color
-    @Composable get() = AndroidCardDark
+    @Composable get() = Color(0xFF0F172A)
 
 val White05: Color
-    @Composable get() = AndroidGreenDarkContainer
+    @Composable get() = Color(0xFF0D3322)
 
 val Black90: Color
     @Composable get() = AndroidDarkBg
@@ -63,22 +63,21 @@ val Black80: Color
     @Composable get() = AndroidCardInner
 
 val BorderWhite: Color
-    @Composable get() = AndroidBorderDark
+    get() = AndroidBorderDark
 
-val BorderWhiteBold: Color
-    @Composable get() = Color(0xFF32453A)
+val BorderWhiteBold: Color = Color(0xFF334155)
 
 private val AndroidGreenDarkColors = darkColorScheme(
     primary = AndroidGreenAccent,
-    onPrimary = Color(0xFF0B0F0D),
+    onPrimary = Color(0xFF070A0F),
     primaryContainer = AndroidGreenDarkContainer,
     onPrimaryContainer = AndroidGreenAccent,
-    secondary = AndroidGreenAccent,
-    onSecondary = Color(0xFF0B0F0D),
-    secondaryContainer = AndroidGreenDarkContainer,
+    secondary = Color(0xFF3B82F6),
+    onSecondary = Color(0xFF070A0F),
+    secondaryContainer = Color(0xFF1E293B),
     onSecondaryContainer = AndroidTextWhite,
-    tertiary = AndroidGreenAccent,
-    onTertiary = Color(0xFF0B0F0D),
+    tertiary = Color(0xFF8B5CF6),
+    onTertiary = Color(0xFF070A0F),
     background = AndroidDarkBg,
     onBackground = AndroidTextWhite,
     surface = AndroidCardDark,
@@ -86,12 +85,12 @@ private val AndroidGreenDarkColors = darkColorScheme(
     surfaceVariant = AndroidCardInner,
     onSurfaceVariant = AndroidSoftGrey,
     outline = AndroidBorderDark,
-    outlineVariant = AndroidBorderDark,
+    outlineVariant = BorderWhiteBold,
 )
 
 @Composable
 fun PortfolioTheme(
-    darkTheme: Boolean = true,  content: @Composable () -> Unit
+    darkTheme: Boolean = true, content: @Composable () -> Unit
 ) {
     CompositionLocalProvider(
         LocalDarkTheme provides true

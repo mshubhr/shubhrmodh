@@ -109,7 +109,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
         gitlabUrl = "https://gitlab.com/mshubhr",
         mediumUrl = "https://medium.com/@mshubhr",
         twitterUrl = "https://x.com/ShubhrM",
-        summary = "Android developer with 2+ years of experience building production mobile applications using Kotlin, Jetpack Compose, REST APIs, and modern Android architecture. Experienced in application performance optimization, Firebase integrations, media playback, and developing cross-platform applications with Kotlin Multiplatform."
+        summary = "Android developer with 2+ years of experience building production mobile applications using Kotlin, Jetpack Compose, REST APIs, and modern Android architecture. Experienced in application performance optimization, Firebase integrations, media playback, and developing cross-platform applications with Kotlin Multiplatform. Target: 6-8 LPA | Fully Remote | Joining: 30 Days."
     )
 
     override val education = EducationItem(

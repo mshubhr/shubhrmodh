@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -43,14 +45,13 @@ import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.motion.MotionCollapsingHeader
 import com.app.shubhrmodh.data.PortfolioRepository
 import com.app.shubhrmodh.data.ProjectItem
-import com.app.shubhrmodh.theme.Black80
-import com.app.shubhrmodh.theme.BorderWhite
+import com.app.shubhrmodh.theme.AndroidCardDark
+import com.app.shubhrmodh.theme.AndroidDarkBg
+import com.app.shubhrmodh.theme.AndroidGreenAccent
+import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
+import com.app.shubhrmodh.theme.AndroidSoftGrey
+import com.app.shubhrmodh.theme.AndroidTextWhite
 import com.app.shubhrmodh.theme.BorderWhiteBold
-import com.app.shubhrmodh.theme.PureBlack
-import com.app.shubhrmodh.theme.PureWhite
-import com.app.shubhrmodh.theme.White08
-import com.app.shubhrmodh.theme.White50
-import com.app.shubhrmodh.theme.White70
 
 @Composable
 fun ProjectsScreen(
@@ -62,14 +63,14 @@ fun ProjectsScreen(
     val uriHandler = LocalUriHandler.current
 
     BoxWithConstraints(
-        modifier = modifier.fillMaxSize().background(PureBlack)
+        modifier = modifier.fillMaxSize().background(AndroidDarkBg)
     ) {
         val isWide = maxWidth >= 680.dp
 
         Column(modifier = Modifier.fillMaxSize()) {
             MotionCollapsingHeader(
                 title = "Projects",
-                subtitle = "E-Commerce, KMP Engine, FastAPI",
+                subtitle = "Production Android, KMP, ExoPlayer & Systems",
                 icon = CustomIcons.Code,
                 scrollOffset = scrollState.value,
                 onBack = onBack
@@ -86,8 +87,8 @@ fun ProjectsScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Text(
-                            text = "APPLICATIONS",
-                            color = White70,
+                            text = "FEATURED REPOSITORIES",
+                            color = AndroidGreenAccent,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp
@@ -95,11 +96,11 @@ fun ProjectsScreen(
                         projects.forEach { project ->
                             val isSelected = project.name == selectedProject.name
                             Row(
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) PureWhite else White08).border(
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                                    .background(if (isSelected) AndroidGreenDarkContainer else AndroidCardDark).border(
                                         1.dp,
-                                        if (isSelected) PureWhite else BorderWhite,
-                                        RoundedCornerShape(12.dp)
+                                        if (isSelected) AndroidGreenAccent else BorderWhiteBold,
+                                        RoundedCornerShape(14.dp)
                                     ).clickable { selectedProject = project }.padding(14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween
@@ -107,20 +108,21 @@ fun ProjectsScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = project.name,
-                                        color = if (isSelected) PureBlack else PureWhite,
+                                        color = if (isSelected) AndroidGreenAccent else AndroidTextWhite,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold
                                     )
+                                    Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = project.subtitle,
-                                        color = if (isSelected) Black80 else White70,
+                                        color = AndroidSoftGrey,
                                         fontSize = 11.sp,
                                         maxLines = 1
                                     )
                                 }
                                 Text(
                                     text = project.date,
-                                    color = if (isSelected) PureBlack else White50,
+                                    color = if (isSelected) AndroidGreenAccent else AndroidSoftGrey,
                                     fontSize = 10.sp,
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = FontWeight.Bold
@@ -165,9 +167,9 @@ fun ProjectDetailCard(
     project: ProjectItem, onOpenGitHub: () -> Unit, modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.border(1.dp, BorderWhite, RoundedCornerShape(16.dp)),
-        colors = CardDefaults.cardColors(containerColor = White08),
-        shape = RoundedCornerShape(16.dp)
+        modifier = modifier.border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
+        colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
+        shape = RoundedCornerShape(20.dp)
     ) {
         Column(
             modifier = Modifier.padding(20.dp).verticalScroll(rememberScrollState())
@@ -177,32 +179,40 @@ fun ProjectDetailCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = project.name,
-                        color = PureWhite,
+                        color = AndroidTextWhite,
                         fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.ExtraBold
                     )
+                    Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = project.subtitle, color = White70, fontSize = 12.sp
+                        text = project.subtitle, color = AndroidSoftGrey, fontSize = 12.sp, fontWeight = FontWeight.Medium
                     )
                 }
-                Text(
-                    text = project.date,
-                    color = PureWhite,
-                    fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
-                    modifier = Modifier.border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF1E293B))
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Text(
+                        text = project.date,
+                        color = AndroidGreenAccent,
+                        fontSize = 11.sp,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
             Text(
                 text = "TECHNICAL HIGHLIGHTS",
-                color = White70,
+                color = AndroidGreenAccent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp
@@ -215,19 +225,18 @@ fun ProjectDetailCard(
                     verticalAlignment = Alignment.Top
                 ) {
                     Text(
-                        text = "•",
-                        color = PureWhite,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(end = 8.dp)
+                        text = "⚡",
+                        color = AndroidGreenAccent,
+                        fontSize = 11.sp,
+                        modifier = Modifier.padding(end = 8.dp, top = 2.dp)
                     )
                     Text(
-                        text = bullet, color = White70, fontSize = 12.sp, lineHeight = 18.sp
+                        text = bullet, color = AndroidTextWhite, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -235,34 +244,40 @@ fun ProjectDetailCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 project.tags.forEach { tag ->
-                    Text(
-                        text = tag,
-                        color = PureBlack,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.background(PureWhite, RoundedCornerShape(4.dp))
-                            .padding(horizontal = 7.dp, vertical = 3.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(Color(0xFF1E293B))
+                            .border(1.dp, BorderWhiteBold, RoundedCornerShape(6.dp))
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = tag,
+                            color = AndroidSoftGrey,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             Button(
                 onClick = onOpenGitHub, colors = ButtonDefaults.buttonColors(
-                    containerColor = PureWhite, contentColor = PureBlack
-                ), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()
+                    containerColor = AndroidGreenAccent, contentColor = Color(0xFF070A0F)
+                ), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(
                     imageVector = CustomIcons.GitHub,
                     contentDescription = null,
-                    tint = PureBlack,
-                    modifier = Modifier.size(16.dp)
+                    tint = Color(0xFF070A0F),
+                    modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "View Repository on GitHub",
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )
             }

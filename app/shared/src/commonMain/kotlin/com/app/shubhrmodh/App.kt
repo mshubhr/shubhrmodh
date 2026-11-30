@@ -34,9 +34,7 @@ fun App(
         ) {
             NavDisplay(backStack = backStack) { key ->
                 when (key) {
-                    is NavKey.WebPortfolio -> WebPortfolioScreen(
-                        onToggleLauncherMode = { backStack.navigateTo(NavKey.Home) }
-                    )
+                    is NavKey.WebPortfolio -> WebPortfolioScreen()
 
                     is NavKey.Home -> AndroidHomeScreen(
                         onNavigate = { dest -> backStack.navigateTo(dest) },

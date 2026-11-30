@@ -22,16 +22,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.motion.MotionCollapsingHeader
 import com.app.shubhrmodh.data.PortfolioRepository
-import com.app.shubhrmodh.theme.PureBlack
-import com.app.shubhrmodh.theme.PureWhite
-import com.app.shubhrmodh.theme.White08
-import com.app.shubhrmodh.theme.White70
+import com.app.shubhrmodh.theme.AndroidCardDark
+import com.app.shubhrmodh.theme.AndroidDarkBg
+import com.app.shubhrmodh.theme.AndroidGreenAccent
+import com.app.shubhrmodh.theme.AndroidGreenDarkContainer
+import com.app.shubhrmodh.theme.AndroidTextWhite
+import com.app.shubhrmodh.theme.BorderWhiteBold
 
 @Composable
 fun AchievementsScreen(
@@ -44,7 +48,7 @@ fun AchievementsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(PureBlack)
+            .background(AndroidDarkBg)
     ) {
         MotionCollapsingHeader(
             title = "Honors & Grants",
@@ -58,46 +62,50 @@ fun AchievementsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             achievements.forEach { item ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, PureWhite, RoundedCornerShape(16.dp)),
-                    colors = CardDefaults.cardColors(containerColor = White08),
-                    shape = RoundedCornerShape(16.dp)
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
+                    colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(46.dp)
-                                    .background(PureWhite, RoundedCornerShape(12.dp)),
+                                    .size(48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(AndroidGreenDarkContainer)
+                                    .border(1.dp, AndroidGreenAccent, RoundedCornerShape(14.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = CustomIcons.Trophy,
                                     contentDescription = null,
-                                    tint = PureBlack,
+                                    tint = AndroidGreenAccent,
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
-                            Column {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = item.title,
-                                    color = PureWhite,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold
+                                    color = AndroidTextWhite,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.ExtraBold
                                 )
+                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = item.project,
-                                    color = White70,
-                                    fontSize = 13.sp
+                                    color = AndroidGreenAccent,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
                         }
@@ -106,22 +114,29 @@ fun AchievementsScreen(
 
                         Text(
                             text = item.description,
-                            color = PureWhite,
+                            color = AndroidTextWhite,
                             fontSize = 13.sp,
-                            lineHeight = 20.sp
+                            lineHeight = 21.sp,
+                            fontWeight = FontWeight.Medium
                         )
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        Text(
-                            text = "GOVERNMENT OF GUJARAT FUNDED • SSIP 2.0",
-                            color = PureBlack,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                        Box(
                             modifier = Modifier
-                                .background(PureWhite, RoundedCornerShape(4.dp))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFF0D3322))
+                                .border(1.dp, AndroidGreenAccent, RoundedCornerShape(6.dp))
+                                .padding(horizontal = 10.dp, vertical = 5.dp)
+                        ) {
+                            Text(
+                                text = "GOVERNMENT OF GUJARAT FUNDED • SSIP 2.0",
+                                color = AndroidGreenAccent,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                letterSpacing = 0.5.sp
+                            )
+                        }
                     }
                 }
             }
