@@ -55,7 +55,9 @@ import com.app.shubhrmodh.theme.BorderWhiteBold
 
 @Composable
 fun ProjectsScreen(
-    onBack: () -> Unit, initialProject: ProjectItem? = null, modifier: Modifier = Modifier
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    initialProject: ProjectItem? = null,
 ) {
     val projects = PortfolioRepository.projects
     var selectedProject by remember { mutableStateOf(initialProject ?: projects.first()) }
@@ -63,7 +65,7 @@ fun ProjectsScreen(
     val uriHandler = LocalUriHandler.current
 
     BoxWithConstraints(
-        modifier = modifier.fillMaxSize().background(AndroidDarkBg)
+        modifier = modifier.fillMaxSize().background(AndroidDarkBg),
     ) {
         val isWide = maxWidth >= 680.dp
 
@@ -72,14 +74,14 @@ fun ProjectsScreen(
                 title = "Projects",
                 subtitle = "Production Android, KMP, ExoPlayer & Systems",
                 icon = CustomIcons.Code,
-                scrollOffset = scrollState.value,
-                onBack = onBack
+                scrollOffsetProvider = { scrollState.value },
+                onBack = onBack,
             )
 
             if (isWide) {
                 Row(
                     modifier = Modifier.fillMaxSize().padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Column(
                         modifier = Modifier.weight(0.42f).fillMaxHeight()

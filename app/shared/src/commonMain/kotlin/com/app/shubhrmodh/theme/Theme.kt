@@ -18,17 +18,6 @@ val AndroidGreenDarkContainer = Color(0xFF0D3322)
 val AndroidSoftGrey = Color(0xFF94A3B8)
 val AndroidBorderDark = Color(0xFF1E293B)
 
-val WarmOffWhite = AndroidDarkBg
-val PureCardWhite = AndroidCardDark
-val DeepCharcoal = AndroidTextWhite
-val CobaltBlue = Color(0xFF3B82F6)
-val SoftGrey = AndroidSoftGrey
-val SubtleBorderColor = AndroidBorderDark
-val AccentBlueLight = AndroidGreenDarkContainer
-
-val RealPureBlack = Color(0xFF000000)
-val RealPureWhite = Color(0xFFFFFFFF)
-
 val PureBlack: Color
     @Composable get() = AndroidDarkBg
 
@@ -90,13 +79,15 @@ private val AndroidGreenDarkColors = darkColorScheme(
 
 @Composable
 fun PortfolioTheme(
-    darkTheme: Boolean = true, content: @Composable () -> Unit
+    darkTheme: Boolean = true,
+    content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
-        LocalDarkTheme provides true
+        LocalDarkTheme provides darkTheme,
     ) {
         MaterialTheme(
-            colorScheme = AndroidGreenDarkColors, content = content
+            colorScheme = AndroidGreenDarkColors,
+            content = content,
         )
     }
 }

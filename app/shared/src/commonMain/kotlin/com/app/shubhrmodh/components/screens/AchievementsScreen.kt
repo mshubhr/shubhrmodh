@@ -40,7 +40,7 @@ import com.app.shubhrmodh.theme.BorderWhiteBold
 @Composable
 fun AchievementsScreen(
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val achievements = PortfolioRepository.achievements
     val scrollState = rememberScrollState()
@@ -48,14 +48,14 @@ fun AchievementsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(AndroidDarkBg)
+            .background(AndroidDarkBg),
     ) {
         MotionCollapsingHeader(
             title = "Honors & Grants",
             subtitle = "Azadi Hackathon & SSIP 2.0 Winner",
             icon = CustomIcons.Trophy,
-            scrollOffset = scrollState.value,
-            onBack = onBack
+            scrollOffsetProvider = { scrollState.value },
+            onBack = onBack,
         )
 
         Column(
@@ -63,20 +63,20 @@ fun AchievementsScreen(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            achievements.forEach { item ->
+            achievements.forEach { (title, project, description) ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-                    shape = RoundedCornerShape(20.dp)
+                    shape = RoundedCornerShape(20.dp),
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
                             Box(
                                 modifier = Modifier
@@ -84,28 +84,28 @@ fun AchievementsScreen(
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(AndroidGreenDarkContainer)
                                     .border(1.dp, AndroidGreenAccent, RoundedCornerShape(14.dp)),
-                                contentAlignment = Alignment.Center
+                                contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
                                     imageVector = CustomIcons.Trophy,
                                     contentDescription = null,
                                     tint = AndroidGreenAccent,
-                                    modifier = Modifier.size(24.dp)
+                                    modifier = Modifier.size(24.dp),
                                 )
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = item.title,
+                                    text = title,
                                     color = AndroidTextWhite,
                                     fontSize = 18.sp,
-                                    fontWeight = FontWeight.ExtraBold
+                                    fontWeight = FontWeight.ExtraBold,
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = item.project,
+                                    text = project,
                                     color = AndroidGreenAccent,
                                     fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold
+                                    fontWeight = FontWeight.SemiBold,
                                 )
                             }
                         }
@@ -113,11 +113,11 @@ fun AchievementsScreen(
                         Spacer(modifier = Modifier.height(14.dp))
 
                         Text(
-                            text = item.description,
+                            text = description,
                             color = AndroidTextWhite,
                             fontSize = 13.sp,
                             lineHeight = 21.sp,
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.Medium,
                         )
 
                         Spacer(modifier = Modifier.height(14.dp))
@@ -127,14 +127,14 @@ fun AchievementsScreen(
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(Color(0xFF0D3322))
                                 .border(1.dp, AndroidGreenAccent, RoundedCornerShape(6.dp))
-                                .padding(horizontal = 10.dp, vertical = 5.dp)
+                                .padding(horizontal = 10.dp, vertical = 5.dp),
                         ) {
                             Text(
                                 text = "GOVERNMENT OF GUJARAT FUNDED • SSIP 2.0",
                                 color = AndroidGreenAccent,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                letterSpacing = 0.5.sp
+                                letterSpacing = 0.5.sp,
                             )
                         }
                     }

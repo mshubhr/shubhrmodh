@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 package com.app.shubhrmodh.components
 
 import androidx.compose.ui.graphics.Color

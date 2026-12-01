@@ -43,7 +43,7 @@ import com.app.shubhrmodh.theme.BorderWhiteBold
 @Composable
 fun SkillsScreen(
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val categories = PortfolioRepository.skillCategories
     val scrollState = rememberScrollState()
@@ -55,12 +55,12 @@ fun SkillsScreen(
         if (selectedFilter == "All") {
             categories
         } else {
-            categories.filter { cat ->
+            categories.filter { (title) ->
                 when (selectedFilter) {
-                    "Android" -> cat.title.contains("Android", ignoreCase = true) || cat.title.contains("Compose", ignoreCase = true)
-                    "Architecture" -> cat.title.contains("Architecture", ignoreCase = true) || cat.title.contains("KMP", ignoreCase = true)
-                    "Media & Cloud" -> cat.title.contains("Media", ignoreCase = true) || cat.title.contains("Cloud", ignoreCase = true)
-                    "Performance" -> cat.title.contains("Performance", ignoreCase = true) || cat.title.contains("Tools", ignoreCase = true)
+                    "Android" -> title.contains("Android", ignoreCase = true) || title.contains("Compose", ignoreCase = true)
+                    "Architecture" -> title.contains("Architecture", ignoreCase = true) || title.contains("KMP", ignoreCase = true)
+                    "Media & Cloud" -> title.contains("Media", ignoreCase = true) || title.contains("Cloud", ignoreCase = true)
+                    "Performance" -> title.contains("Performance", ignoreCase = true) || title.contains("Tools", ignoreCase = true)
                     else -> true
                 }
             }
@@ -70,14 +70,14 @@ fun SkillsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(AndroidDarkBg)
+            .background(AndroidDarkBg),
     ) {
         MotionCollapsingHeader(
             title = "Tech Stack",
             subtitle = "Android SDK, KMP, ExoPlayer & M3",
             icon = CustomIcons.Sparkles,
-            scrollOffset = scrollState.value,
-            onBack = onBack
+            scrollOffsetProvider = { scrollState.value },
+            onBack = onBack,
         )
 
         Column(
@@ -85,12 +85,12 @@ fun SkillsScreen(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 filterOptions.forEach { filter ->
                     val isSelected = selectedFilter == filter
@@ -98,62 +98,62 @@ fun SkillsScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(16.dp))
                             .background(
-                                color = if (isSelected) AndroidGreenDarkContainer else AndroidCardDark
+                                color = if (isSelected) AndroidGreenDarkContainer else AndroidCardDark,
                             )
                             .border(
                                 1.dp,
                                 if (isSelected) AndroidGreenAccent else BorderWhiteBold,
-                                RoundedCornerShape(16.dp)
+                                RoundedCornerShape(16.dp),
                             )
                             .clickable { selectedFilter = filter }
-                            .padding(horizontal = 14.dp, vertical = 7.dp)
+                            .padding(horizontal = 14.dp, vertical = 7.dp),
                     ) {
                         Text(
                             text = filter,
                             color = if (isSelected) AndroidGreenAccent else AndroidSoftGrey,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
             }
 
-            filteredCategories.forEach { category ->
+            filteredCategories.forEach { (title, skills) ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-                    shape = RoundedCornerShape(20.dp)
+                    shape = RoundedCornerShape(20.dp),
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Text(
-                            text = category.title.uppercase(),
+                            text = title.uppercase(),
                             color = AndroidGreenAccent,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp
+                            letterSpacing = 1.sp,
                         )
                         Spacer(modifier = Modifier.height(14.dp))
 
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            category.skills.forEach { skill ->
+                            skills.forEach { skill ->
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(Color(0xFF1E293B))
                                         .border(1.dp, BorderWhiteBold, RoundedCornerShape(8.dp))
-                                        .padding(horizontal = 12.dp, vertical = 7.dp)
+                                        .padding(horizontal = 12.dp, vertical = 7.dp),
                                 ) {
                                     Text(
                                         text = skill,
                                         color = AndroidTextWhite,
                                         fontSize = 13.sp,
-                                        fontWeight = FontWeight.Medium
+                                        fontWeight = FontWeight.Medium,
                                     )
                                 }
                             }

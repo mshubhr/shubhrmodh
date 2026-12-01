@@ -41,14 +41,14 @@ import com.app.shubhrmodh.theme.White70
 fun RecentsScreen(
     onSelectKey: (NavKey) -> Unit,
     onClearAll: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val recentApps = listOf(
         Pair(NavKey.Projects, "ShopFlow & FieldSync KMP Projects"),
         Pair(NavKey.Experience, "Helsy Infotech & Differenz System"),
         Pair(NavKey.Skills, "Kotlin, Compose & Clean Architecture"),
         Pair(NavKey.About, "Shubhr Modh Profile & Specs"),
-        Pair(NavKey.Contact, "Phone Dialer & Direct Mail")
+        Pair(NavKey.Contact, "Phone Dialer & Direct Mail"),
     )
 
     Column(
@@ -56,14 +56,14 @@ fun RecentsScreen(
             .fillMaxSize()
             .background(Black90)
             .padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = "RECENT TASKS",
             color = White70,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.sp
+            letterSpacing = 1.sp,
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -72,7 +72,7 @@ fun RecentsScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             recentApps.forEach { (key, desc) ->
                 Card(
@@ -83,31 +83,31 @@ fun RecentsScreen(
                         .border(1.dp, BorderWhiteBold, RoundedCornerShape(16.dp))
                         .clickable { onSelectKey(key) },
                     colors = CardDefaults.cardColors(containerColor = White08),
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(16.dp),
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(14.dp),
-                        verticalArrangement = Arrangement.SpaceBetween
+                        verticalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 text = key.title,
                                 color = PureWhite,
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
                             )
                             Box(
                                 modifier = Modifier
                                     .width(6.dp)
                                     .height(6.dp)
                                     .clip(RoundedCornerShape(3.dp))
-                                    .background(PureWhite)
+                                    .background(PureWhite),
                             )
                         }
 
@@ -115,7 +115,7 @@ fun RecentsScreen(
                             text = desc,
                             color = White70,
                             fontSize = 11.sp,
-                            maxLines = 1
+                            maxLines = 1,
                         )
                     }
                 }
@@ -128,7 +128,7 @@ fun RecentsScreen(
             onClick = onClearAll,
             colors = ButtonDefaults.buttonColors(containerColor = PureWhite, contentColor = PureBlack),
             shape = RoundedCornerShape(20.dp),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp),
         ) {
             Text(text = "Clear All Tasks", fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }

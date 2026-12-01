@@ -24,13 +24,15 @@ import com.app.shubhrmodh.theme.PureBlack
 @Composable
 @Preview
 fun App(
-    initialKey: NavKey = NavKey.WebPortfolio
+    initialKey: NavKey = NavKey.WebPortfolio,
 ) {
     PortfolioTheme {
         val backStack = rememberNav3BackStack(initial = initialKey)
 
         Box(
-            modifier = Modifier.fillMaxSize().background(PureBlack)
+            modifier = Modifier
+                .fillMaxSize()
+                .background(PureBlack),
         ) {
             NavDisplay(backStack = backStack) { key ->
                 when (key) {
@@ -42,36 +44,42 @@ fun App(
                             if (!backStack.pop()) {
                                 backStack.popToPortfolio()
                             }
-                        }
+                        },
                     )
 
                     is NavKey.About -> AboutScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }
+                    )
 
                     is NavKey.Experience -> ExperienceScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }
+                    )
 
                     is NavKey.Projects -> ProjectsScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }
+                    )
 
                     is NavKey.ProjectDetail -> ProjectsScreen(
-                        onBack = { backStack.pop() }, initialProject = key.project
+                        onBack = { backStack.pop() },
+                        initialProject = key.project
                     )
 
                     is NavKey.Skills -> SkillsScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }
+                    )
 
                     is NavKey.Achievements -> AchievementsScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }
+                    )
 
                     is NavKey.Contact -> ContactScreen(
-                        onBack = { backStack.pop() })
+                        onBack = { backStack.pop() }
+                    )
 
-                    is NavKey.Recents -> RecentsScreen(onSelectKey = { dest ->
-                        backStack.navigateTo(
-                            dest
-                        )
-                    }, onClearAll = { backStack.popToHome() })
+                    is NavKey.Recents -> RecentsScreen(
+                        onSelectKey = { dest -> backStack.navigateTo(dest) },
+                        onClearAll = { backStack.popToHome() }
+                    )
                 }
             }
         }

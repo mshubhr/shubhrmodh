@@ -42,14 +42,16 @@ fun MotionCollapsingHeader(
     title: String,
     subtitle: String,
     icon: ImageVector,
-    scrollOffset: Int,
+    modifier: Modifier = Modifier,
+    scrollOffset: Int = 0,
+    scrollOffsetProvider: (() -> Int)? = null,
     maxScrollOffset: Float = 140f,
     onBack: (() -> Unit)? = null,
     onActionClick: (() -> Unit)? = null,
     actionIcon: ImageVector? = null,
-    modifier: Modifier = Modifier
 ) {
-    val rawProgress = (scrollOffset / maxScrollOffset).coerceIn(0f, 1f)
+    val currentScrollOffset = scrollOffsetProvider?.invoke() ?: scrollOffset
+    val rawProgress = (currentScrollOffset / maxScrollOffset).coerceIn(0f, 1f)
     val progress by animateFloatAsState(targetValue = rawProgress, label = "MotionProgress")
 
     val headerHeight = (120 - (progress * 56)).dp
@@ -65,14 +67,14 @@ fun MotionCollapsingHeader(
             .border(
                 width = 1.dp,
                 color = if (progress > 0.2f) BorderWhiteBold else AndroidBorderDark,
-                shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
+                shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp),
             )
             .padding(horizontal = 20.dp, vertical = 10.dp),
-        contentAlignment = Alignment.CenterStart
+        contentAlignment = Alignment.CenterStart,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) {
                 IconButton(
@@ -81,13 +83,13 @@ fun MotionCollapsingHeader(
                         .size(38.dp)
                         .clip(CircleShape)
                         .background(Color(0xFF1E293B))
-                        .border(1.dp, BorderWhite, CircleShape)
+                        .border(1.dp, BorderWhite, CircleShape),
                 ) {
                     Icon(
                         imageVector = CustomIcons.ArrowBack,
                         contentDescription = "Navigate Back",
                         tint = AndroidTextWhite,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(18.dp),
                     )
                 }
                 Spacer(modifier = Modifier.width(12.dp))
@@ -99,13 +101,13 @@ fun MotionCollapsingHeader(
                     .clip(RoundedCornerShape(12.dp))
                     .background(AndroidGreenDarkContainer)
                     .border(1.dp, AndroidGreenAccent, RoundedCornerShape(12.dp)),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
                     tint = AndroidGreenAccent,
-                    modifier = Modifier.size(iconSize * 0.52f)
+                    modifier = Modifier.size(iconSize * 0.52f),
                 )
             }
 
@@ -117,7 +119,7 @@ fun MotionCollapsingHeader(
                     color = AndroidTextWhite,
                     fontSize = titleFontSize,
                     fontWeight = FontWeight.ExtraBold,
-                    maxLines = 1
+                    maxLines = 1,
                 )
 
                 if (subtitleAlpha > 0.05f) {
@@ -128,25 +130,25 @@ fun MotionCollapsingHeader(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.alpha(subtitleAlpha),
-                        maxLines = 1
+                        maxLines = 1,
                     )
                 }
             }
 
-            if (actionIcon != null && (onActionClick != null)) {
+            if ((actionIcon != null) && (onActionClick != null)) {
                 IconButton(
                     onClick = onActionClick,
                     modifier = Modifier
                         .size(38.dp)
                         .clip(CircleShape)
                         .background(Color(0xFF1E293B))
-                        .border(1.dp, BorderWhite, CircleShape)
+                        .border(1.dp, BorderWhite, CircleShape),
                 ) {
                     Icon(
                         imageVector = actionIcon,
                         contentDescription = "Action",
                         tint = AndroidTextWhite,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(18.dp),
                     )
                 }
             }

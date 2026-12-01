@@ -51,25 +51,25 @@ import com.app.shubhrmodh.theme.BorderWhiteBold
 @Composable
 fun ContactScreen(
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    val contact = PortfolioRepository.contact
+    val (name, _, _, phone, email, linkedinUrl, githubUrl, location) = PortfolioRepository.contact
     val uriHandler = LocalUriHandler.current
     val scrollState = rememberScrollState()
 
-    var dialedNumber by remember { mutableStateOf(contact.phone) }
+    var dialedNumber by remember { mutableStateOf(phone) }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(AndroidDarkBg)
+            .background(AndroidDarkBg),
     ) {
         MotionCollapsingHeader(
             title = "Phone & Dialer",
             subtitle = "Call, Email & Network Connections",
             icon = CustomIcons.Phone,
-            scrollOffset = scrollState.value,
-            onBack = onBack
+            scrollOffsetProvider = { scrollState.value },
+            onBack = onBack,
         )
 
         Column(
@@ -78,7 +78,7 @@ fun ContactScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(
                 modifier = Modifier
@@ -87,14 +87,14 @@ fun ContactScreen(
                     .background(AndroidCardDark)
                     .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp))
                     .padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = "DIALER",
                     color = AndroidGreenAccent,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp
+                    letterSpacing = 1.sp,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -102,14 +102,14 @@ fun ContactScreen(
                     color = AndroidTextWhite,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    fontFamily = FontFamily.Monospace
+                    fontFamily = FontFamily.Monospace,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = contact.name,
+                    text = name,
                     color = AndroidSoftGrey,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
                 )
 
                 Spacer(modifier = Modifier.height(18.dp))
@@ -123,16 +123,16 @@ fun ContactScreen(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = AndroidGreenAccent,
-                        contentColor = Color(0xFF070A0F)
+                        contentColor = Color(0xFF070A0F),
                     ),
                     shape = RoundedCornerShape(24.dp),
-                    contentPadding = PaddingValues(horizontal = 28.dp, vertical = 12.dp)
+                    contentPadding = PaddingValues(horizontal = 28.dp, vertical = 12.dp),
                 ) {
                     Icon(
                         imageVector = CustomIcons.Phone,
                         contentDescription = "Call",
                         tint = Color(0xFF070A0F),
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = "Call Now", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -140,10 +140,10 @@ fun ContactScreen(
             }
 
             val contactCards = listOf(
-                Triple("Email", contact.email, CustomIcons.Mail to "mailto:${contact.email}"),
-                Triple("LinkedIn", "shubhr-modh-05b232222", CustomIcons.LinkedIn to contact.linkedinUrl),
-                Triple("GitHub", "github.com/mshubhr", CustomIcons.GitHub to contact.githubUrl),
-                Triple("Location", contact.location, CustomIcons.Location to null)
+                Triple("Email", email, CustomIcons.Mail to "mailto:$email"),
+                Triple("LinkedIn", "shubhr-modh-05b232222", CustomIcons.LinkedIn to linkedinUrl),
+                Triple("GitHub", "github.com/mshubhr", CustomIcons.GitHub to githubUrl),
+                Triple("Location", location, CustomIcons.Location to null),
             )
 
             contactCards.forEach { (label, value, action) ->
@@ -155,11 +155,11 @@ fun ContactScreen(
                         .background(AndroidCardDark)
                         .border(1.dp, BorderWhiteBold, RoundedCornerShape(16.dp))
                         .clickable(enabled = uri != null) {
-                            if (uri != null) uriHandler.openUri(uri)
+                            uri?.let { uriHandler.openUri(it) }
                         }
                         .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Box(
                         modifier = Modifier
@@ -167,13 +167,13 @@ fun ContactScreen(
                             .clip(CircleShape)
                             .background(AndroidGreenDarkContainer)
                             .border(1.dp, AndroidGreenAccent, CircleShape),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = icon,
                             contentDescription = label,
                             tint = AndroidGreenAccent,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(18.dp),
                         )
                     }
 
@@ -182,14 +182,14 @@ fun ContactScreen(
                             text = label,
                             color = AndroidSoftGrey,
                             fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = value,
                             color = AndroidTextWhite,
                             fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         )
                     }
 
@@ -200,19 +200,19 @@ fun ContactScreen(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(Color(0xFF1E293B))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
                         ) {
                             Text(
                                 text = "OPEN",
                                 color = AndroidGreenAccent,
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.ExtraBold
+                                fontWeight = FontWeight.ExtraBold,
                             )
                             Icon(
                                 imageVector = CustomIcons.ArrowUpRight,
                                 contentDescription = null,
                                 tint = AndroidGreenAccent,
-                                modifier = Modifier.size(12.dp)
+                                modifier = Modifier.size(12.dp),
                             )
                         }
                     }

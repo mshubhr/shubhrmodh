@@ -39,23 +39,23 @@ import com.app.shubhrmodh.theme.BorderWhiteBold
 @Composable
 fun AboutScreen(
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    val contact = PortfolioRepository.contact
-    val education = PortfolioRepository.education
+    val summary = PortfolioRepository.contact.summary
+    val (institution, degree, period, cgpa) = PortfolioRepository.education
     val scrollState = rememberScrollState()
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(AndroidDarkBg)
+            .background(AndroidDarkBg),
     ) {
         MotionCollapsingHeader(
             title = "Dev Specs",
             subtitle = "About Shubhr Modh • Android Engineer",
             icon = CustomIcons.School,
-            scrollOffset = scrollState.value,
-            onBack = onBack
+            scrollOffsetProvider = { scrollState.value },
+            onBack = onBack,
         )
 
         Column(
@@ -63,42 +63,42 @@ fun AboutScreen(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
                 colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-                shape = RoundedCornerShape(20.dp)
+                shape = RoundedCornerShape(20.dp),
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF0D3322))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
                         ) {
                             Text(
                                 text = "ENGINEERING OVERVIEW",
                                 color = AndroidGreenAccent,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.sp
+                                letterSpacing = 1.sp,
                             )
                         }
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = contact.summary,
+                        text = summary,
                         color = AndroidTextWhite,
                         fontSize = 14.sp,
                         lineHeight = 22.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     )
                 }
             }
@@ -108,67 +108,67 @@ fun AboutScreen(
                     .fillMaxWidth()
                     .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
                 colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-                shape = RoundedCornerShape(20.dp)
+                shape = RoundedCornerShape(20.dp),
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF1E293B))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
                         ) {
                             Text(
                                 text = "ACADEMIC FOUNDATION",
                                 color = Color(0xFF3B82F6),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                letterSpacing = 1.sp
+                                letterSpacing = 1.sp,
                             )
                         }
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = education.institution,
+                        text = institution,
                         color = AndroidTextWhite,
                         fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = education.degree,
+                        text = degree,
                         color = AndroidSoftGrey,
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = education.period,
+                            text = period,
                             color = AndroidSoftGrey,
                             fontSize = 12.sp,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(Color(0xFF0D3322))
                                 .border(1.dp, AndroidGreenAccent, RoundedCornerShape(6.dp))
-                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Text(
-                                text = "CGPA: ${education.cgpa}",
+                                text = "CGPA: $cgpa",
                                 color = AndroidGreenAccent,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                fontFamily = FontFamily.Monospace
+                                fontFamily = FontFamily.Monospace,
                             )
                         }
                     }
