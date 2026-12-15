@@ -61,6 +61,10 @@ sealed interface NavKey {
     data object Recents : NavKey {
         override val title = "Overview"
     }
+
+    data object ProblemSolver : NavKey {
+        override val title = "AI Problem Solver"
+    }
 }
 
 class Nav3BackStack(
@@ -116,6 +120,7 @@ class Nav3BackStack(
                             NavKey.Achievements.title -> NavKey.Achievements
                             NavKey.Contact.title -> NavKey.Contact
                             NavKey.Recents.title -> NavKey.Recents
+                            NavKey.ProblemSolver.title -> NavKey.ProblemSolver
                             else -> NavKey.WebPortfolio
                         }
                         backStack.stack.add(key)

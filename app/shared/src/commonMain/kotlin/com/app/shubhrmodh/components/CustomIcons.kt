@@ -305,4 +305,22 @@ object CustomIcons {
             }
         }.build()
     }
+
+    val Brain: ImageVector by lazy {
+        ImageVector.Builder("Brain", 24.dp, 24.dp, 24f, 24f).apply {
+            path(stroke = SolidColor(Color.White), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) {
+                moveTo(12f, 4f)
+                curveTo(9.5f, 4f, 7.5f, 5.5f, 7.5f, 8f)
+                curveTo(5.5f, 8.5f, 4f, 10.5f, 4f, 12.5f)
+                curveTo(4f, 15f, 6f, 17f, 8.5f, 17f)
+                curveTo(9f, 17f, 9.5f, 16.8f, 10f, 16.5f)
+                curveTo(10.5f, 18.5f, 12.5f, 20f, 15f, 20f)
+                curveTo(17.8f, 20f, 20f, 17.8f, 20f, 15f)
+                curveTo(20f, 12.5f, 18.5f, 10.5f, 16.5f, 10f)
+                curveTo(16.5f, 6.5f, 14.5f, 4f, 12f, 4f)
+                close()
+                moveTo(12f, 4f); verticalLineTo(20f)
+            }
+        }.build()
+    }
 }

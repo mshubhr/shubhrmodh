@@ -94,4 +94,68 @@ class PortfolioUnitTest {
         assertTrue(PortfolioRepository.skillCategories.isNotEmpty())
         assertTrue(PortfolioRepository.achievements.isNotEmpty())
     }
+
+    @Test
+    fun testProblemSolverDomainAndEngine() {
+        val submission = com.app.shubhrmodh.core.ProblemSubmission(
+            id = "test_prob_1",
+            prompt = "Optimize database queries for high concurrency",
+            category = com.app.shubhrmodh.core.ProblemCategory.SoftwareArchitecture,
+            contextNotes = "High read throughput required",
+            timestampMs = 12345L
+        )
+
+        assertEquals("test_prob_1", submission.id)
+        assertEquals(com.app.shubhrmodh.core.ProblemCategory.SoftwareArchitecture, submission.category)
+
+        val optionA = com.app.shubhrmodh.core.SolutionOption(
+            optionId = "opt_a",
+            title = "Strict Data Contracts",
+            approachDescription = "Use sealed classes",
+            pros = listOf("Safety"),
+            cons = listOf("Overhead"),
+            complexity = "O(1)",
+            confidenceScore = 0.95f
+        )
+        val optionB = com.app.shubhrmodh.core.SolutionOption(
+            optionId = "opt_b",
+            title = "Dynamic Schema",
+            approachDescription = "Use maps",
+            pros = listOf("Flexibility"),
+            cons = listOf("No safety"),
+            complexity = "O(N)",
+            confidenceScore = 0.70f
+        )
+
+        val step1 = com.app.shubhrmodh.core.DecomposedStep(
+            stepNumber = 1,
+            title = "Domain Boundaries",
+            objective = "Define contracts",
+            reasoningOptions = listOf(optionA, optionB),
+            selectedOptionId = "opt_a",
+            status = com.app.shubhrmodh.core.StepStatus.Resolved
+        )
+
+        val initialPlan = com.app.shubhrmodh.core.ProblemResolutionPlan(
+            problemId = submission.id,
+            framing = com.app.shubhrmodh.core.ProblemFraming(
+                summary = "Framing test",
+                coreObjective = "Objective test"
+            ),
+            steps = listOf(step1),
+            actionItems = emptyList(),
+            executiveSummary = "Initial test summary",
+            currentStage = com.app.shubhrmodh.core.ReasoningStage.Completed
+        )
+
+        val updatedPlan = com.app.shubhrmodh.assistant.ProblemSolverEngine.updateSelectedOption(
+            currentPlan = initialPlan,
+            stepNumber = 1,
+            newOptionId = "opt_b"
+        )
+
+        val updatedStep = updatedPlan.steps.find { it.stepNumber == 1 }
+        assertEquals("opt_b", updatedStep?.selectedOptionId)
+        assertTrue(updatedPlan.actionItems.isNotEmpty(), "Updated plan should recalculate action items")
+    }
 }

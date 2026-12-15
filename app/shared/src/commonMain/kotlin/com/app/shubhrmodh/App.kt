@@ -80,6 +80,10 @@ fun App(
                         onSelectKey = { dest -> backStack.navigateTo(dest) },
                         onClearAll = { backStack.popToHome() }
                     )
+
+                    is NavKey.ProblemSolver -> com.app.shubhrmodh.components.screens.ProblemSolverScreen(
+                        onBack = { backStack.pop() }
+                    )
                 }
             }
         }
