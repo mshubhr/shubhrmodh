@@ -323,4 +323,28 @@ object CustomIcons {
             }
         }.build()
     }
+
+    val Chat: ImageVector by lazy {
+        ImageVector.Builder("Chat", 24.dp, 24.dp, 24f, 24f).apply {
+            path(stroke = SolidColor(Color.White), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) {
+                moveTo(21f, 15f); curveTo(21f, 16.1f, 20.1f, 17f, 19f, 17f); horizontalLineTo(7f); lineTo(3f, 21f); verticalLineTo(5f); curveTo(3f, 3.9f, 3.9f, 3f, 5f, 3f); horizontalLineTo(19f); curveTo(20.1f, 3f, 21f, 3.9f, 21f, 5f); verticalLineTo(15f); close()
+            }
+        }.build()
+    }
+
+    val Folder: ImageVector by lazy {
+        ImageVector.Builder("Folder", 24.dp, 24.dp, 24f, 24f).apply {
+            path(stroke = SolidColor(Color.White), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) {
+                moveTo(22f, 19f); verticalLineTo(8f); curveTo(22f, 6.9f, 21.1f, 6f, 20f, 6f); horizontalLineTo(12f); lineTo(10f, 4f); horizontalLineTo(4f); curveTo(2.9f, 4f, 2f, 4.9f, 2f, 6f); verticalLineTo(19f); curveTo(2f, 20.1f, 2.9f, 21f, 4f, 21f); horizontalLineTo(20f); curveTo(21.1f, 21f, 22f, 20.1f, 22f, 19f); close()
+            }
+        }.build()
+    }
+
+    val Send: ImageVector by lazy {
+        ImageVector.Builder("Send", 24.dp, 24.dp, 24f, 24f).apply {
+            path(fill = SolidColor(Color.White)) {
+                moveTo(2.01f, 21f); lineTo(23f, 12f); lineTo(2.01f, 3f); lineTo(2f, 10f); lineTo(17f, 12f); lineTo(2f, 14f); close()
+            }
+        }.build()
+    }
 }

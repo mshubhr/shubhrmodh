@@ -12,6 +12,8 @@ import io.ktor.server.plugins.cors.routing.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import io.ktor.server.websocket.WebSockets
+import com.app.shubhrmodh.chat.chatRoutes
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -62,8 +64,11 @@ fun Application.module() {
     }
 
     install(CallLogging)
+    install(WebSockets)
 
     routing {
+        chatRoutes()
+
         get("/") {
             call.respond(
                 RootResponse(

@@ -226,6 +226,7 @@ fun AndroidHomeScreen(
                     listOf(
                         LauncherAppItem("Assistant", CustomIcons.Sparkles) { showAiModal = true },
                         LauncherAppItem("AI Solver", CustomIcons.Brain) { onNavigate(NavKey.ProblemSolver) },
+                        LauncherAppItem("Messages", CustomIcons.Chat) { onNavigate(NavKey.Chat) },
                         LauncherAppItem("Exit Web", CustomIcons.ArrowBack, onBackToPortfolio),
                         LauncherAppItem("About", CustomIcons.School) { onNavigate(NavKey.About) },
                         LauncherAppItem("Experience", CustomIcons.Work) { onNavigate(NavKey.Experience) },

@@ -19,6 +19,7 @@ dependencies {
     implementation("io.ktor:ktor-serialization-kotlinx-json-jvm:${libs.versions.ktor.get()}")
     implementation("io.ktor:ktor-server-cors-jvm:${libs.versions.ktor.get()}")
     implementation("io.ktor:ktor-server-call-logging-jvm:${libs.versions.ktor.get()}")
+    implementation("io.ktor:ktor-server-websockets-jvm:${libs.versions.ktor.get()}")
     testImplementation(libs.ktor.serverTestHost)
     testImplementation(libs.kotlin.testJunit)
 }

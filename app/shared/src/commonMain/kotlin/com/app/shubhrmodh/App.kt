@@ -84,6 +84,10 @@ fun App(
                     is NavKey.ProblemSolver -> com.app.shubhrmodh.components.screens.ProblemSolverScreen(
                         onBack = { backStack.pop() }
                     )
+
+                    is NavKey.Chat -> com.app.shubhrmodh.components.screens.ChatScreen(
+                        onBack = { backStack.pop() }
+                    )
                 }
             }
         }
