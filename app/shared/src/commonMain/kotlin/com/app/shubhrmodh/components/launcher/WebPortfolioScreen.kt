@@ -1,5 +1,6 @@
 package com.app.shubhrmodh.components.launcher
 
+import com.app.shubhrmodh.getCurrentTimeString
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateColorAsState
@@ -24,7 +25,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -1011,7 +1011,7 @@ private fun ProjectCard(
                                         ).padding(horizontal = 10.dp, vertical = 5.dp)
                                 ) {
                                     Text(
-                                        text = "🧪 Verified Evidence: ${project.testCoverage}",
+                                        text = project.testCoverage,
                                         color = AndroidGreenAccent,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.SemiBold
@@ -1077,7 +1077,7 @@ private fun ProjectCard(
                         ProjectAppPreview(
                             project = project,
                             isDesktop = true,
-                            modifier = Modifier.weight(1f).height(260.dp)
+                            modifier = Modifier.width(280.dp).height(440.dp)
                         )
                     }
                 } else {
@@ -1114,7 +1114,7 @@ private fun ProjectCard(
                                     ).padding(horizontal = 10.dp, vertical = 5.dp)
                             ) {
                                 Text(
-                                    text = "🧪 Verified Evidence: ${project.testCoverage}",
+                                    text = project.testCoverage,
                                     color = AndroidGreenAccent,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold
@@ -1125,7 +1125,7 @@ private fun ProjectCard(
                         ProjectAppPreview(
                             project = project,
                             isDesktop = false,
-                            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 10f)
+                            modifier = Modifier.fillMaxWidth().height(440.dp)
                         )
 
                         if (project.bullets.isNotEmpty()) {
@@ -1218,7 +1218,7 @@ private fun ProjectAppPreview(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "9:41",
+                    text = remember { getCurrentTimeString() },
                     color = AndroidSoftGrey,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
@@ -1259,19 +1259,20 @@ private fun RealProjectScreenshotsContent(
 ) {
     if (screenshots.size == 1) {
         Box(
-            modifier = Modifier.fillMaxSize().padding(6.dp), contentAlignment = Alignment.Center
+            modifier = Modifier.fillMaxSize().background(Color.Black),
+            contentAlignment = Alignment.Center
         ) {
             Image(
                 painter = painterResource(screenshots.first()),
                 contentDescription = "$projectName Screenshot",
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp))
+                modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(6.dp))
             )
         }
     } else {
         val pagerState = rememberPagerState(pageCount = { screenshots.size })
         Column(
-            modifier = Modifier.fillMaxSize().padding(6.dp),
+            modifier = Modifier.fillMaxSize().background(Color.Black),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             HorizontalPager(
@@ -1284,13 +1285,13 @@ private fun RealProjectScreenshotsContent(
                         painter = painterResource(screenshots[page]),
                         contentDescription = "$projectName Screenshot ${page + 1}",
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp))
+                        modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(6.dp))
                     )
                 }
             }
             if (screenshots.size > 1) {
                 Row(
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier.padding(vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1726,16 +1727,46 @@ private fun ContactCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(text = "Salary Target", color = AndroidSoftGrey, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                    Text(text = "6–8 LPA", color = AndroidGreenAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Salary Target",
+                        color = AndroidSoftGrey,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = "6–8 LPA",
+                        color = AndroidGreenAccent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(text = "Work Mode", color = AndroidSoftGrey, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                    Text(text = "Fully Remote", color = AndroidGreenAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Work Mode",
+                        color = AndroidSoftGrey,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = "Fully Remote",
+                        color = AndroidGreenAccent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(text = "Availability", color = AndroidSoftGrey, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                    Text(text = "30 Days", color = AndroidGreenAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Availability",
+                        color = AndroidSoftGrey,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = "30 Days",
+                        color = AndroidGreenAccent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
 

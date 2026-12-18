@@ -1,8 +1,8 @@
 package com.app.shubhrmodh.core
 
-import kotlinx.serialization.Serializable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.serialization.Serializable
 
 @Serializable
 data class ContactInfo(
@@ -109,7 +109,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
         gitlabUrl = "https://gitlab.com/mshubhr",
         mediumUrl = "https://medium.com/@mshubhr",
         twitterUrl = "https://x.com/ShubhrM",
-        summary = "Android developer with 2+ years of experience building production mobile applications using Kotlin, Jetpack Compose, REST APIs, and modern Android architecture. Experienced in application performance optimization, Firebase integrations, media playback, and developing cross-platform applications with Kotlin Multiplatform. Target: 6-8 LPA | Fully Remote | Joining: 30 Days."
+        summary = "Android developer with 2+ years of experience building production mobile applications using Kotlin, Jetpack Compose, REST APIs, and modern Android architecture. Experienced in application performance optimization, Firebase integrations, media playback, and developing cross-platform applications with Kotlin Multiplatform."
     )
 
     override val education = EducationItem(
@@ -209,15 +209,15 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
                 "Coroutines & Flow"
             ),
             githubUrl = "https://github.com/mshubhr/ShopFlow",
-            demoUrl = "https://github.com/mshubhr/ShopFlow",
+            demoUrl = "https://drive.google.com/file/d/1wXDTujyCYobUdN5CiXbMuE9Ky2Qn0YPC/view?usp=drive_link",
             isPrivate = false,
             number = "01",
             testCoverage = "Unit & Ktor Server Tests (:app & :server) - 100% Pass",
-            architectureDiagramUrl = "https://raw.githubusercontent.com/mshubhr/ShopFlow/main/docs/architecture.png",
+            architectureDiagramUrl = "https://github.com/mshubhr/ShopFlow#architecture",
             screenshots = listOf(
-                "docs/images/product_catalog.png",
-                "docs/images/product_details.png",
-                "docs/images/cart.png"
+                "https://raw.githubusercontent.com/mshubhr/ShopFlow/main/docs/images/product_catalog.png",
+                "https://raw.githubusercontent.com/mshubhr/ShopFlow/main/docs/images/product_details.png",
+                "https://raw.githubusercontent.com/mshubhr/ShopFlow/main/docs/images/cart.png"
             )
         ), CoreProjectItem(
             name = "FieldSync",

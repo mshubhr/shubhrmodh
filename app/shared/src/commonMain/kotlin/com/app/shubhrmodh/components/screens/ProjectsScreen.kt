@@ -1,9 +1,11 @@
 package com.app.shubhrmodh.components.screens
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -36,11 +38,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.painterResource
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.motion.MotionCollapsingHeader
 import com.app.shubhrmodh.data.PortfolioRepository
@@ -141,6 +145,8 @@ fun ProjectsScreen(
                         ProjectDetailCard(
                             project = project,
                             onOpenGitHub = { uriHandler.openUri(project.githubUrl) },
+                            onOpenDemo = if (!project.demoUrl.isNullOrBlank()) { { uriHandler.openUri(project.demoUrl) } } else null,
+                            onOpenArchitecture = if (!project.architectureDiagramUrl.isNullOrBlank()) { { uriHandler.openUri(project.architectureDiagramUrl) } } else null,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -155,6 +161,8 @@ fun ProjectsScreen(
                         ProjectDetailCard(
                             project = project,
                             onOpenGitHub = { uriHandler.openUri(project.githubUrl) },
+                            onOpenDemo = if (!project.demoUrl.isNullOrBlank()) { { uriHandler.openUri(project.demoUrl) } } else null,
+                            onOpenArchitecture = if (!project.architectureDiagramUrl.isNullOrBlank()) { { uriHandler.openUri(project.architectureDiagramUrl) } } else null,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -166,7 +174,11 @@ fun ProjectsScreen(
 
 @Composable
 fun ProjectDetailCard(
-    project: ProjectItem, onOpenGitHub: () -> Unit, modifier: Modifier = Modifier
+    project: ProjectItem,
+    onOpenGitHub: () -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenDemo: (() -> Unit)? = null,
+    onOpenArchitecture: (() -> Unit)? = null
 ) {
     Card(
         modifier = modifier.border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
@@ -263,7 +275,93 @@ fun ProjectDetailCard(
                 }
             }
 
+            if (project.screenshots.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(18.dp))
+                Text(
+                    text = "SCREENSHOTS",
+                    color = AndroidGreenAccent,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                ) {
+                    project.screenshots.forEachIndexed { index, res ->
+                        Image(
+                            painter = painterResource(res),
+                            contentDescription = "${project.name} Screenshot ${index + 1}",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .height(220.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .border(1.dp, BorderWhiteBold, RoundedCornerShape(10.dp))
+                        )
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(20.dp))
+
+            if (onOpenDemo != null) {
+                Button(
+                    onClick = onOpenDemo,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF1E293B),
+                        contentColor = AndroidGreenAccent
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(12.dp))
+                ) {
+                    Icon(
+                        imageVector = CustomIcons.Play,
+                        contentDescription = null,
+                        tint = AndroidGreenAccent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Watch Demo Video",
+                        color = AndroidGreenAccent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+            }
+
+            if (onOpenArchitecture != null) {
+                Button(
+                    onClick = onOpenArchitecture,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF1E293B),
+                        contentColor = AndroidTextWhite
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(12.dp))
+                ) {
+                    Icon(
+                        imageVector = CustomIcons.Code,
+                        contentDescription = null,
+                        tint = AndroidGreenAccent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "View Architecture Documentation",
+                        color = AndroidTextWhite,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+            }
 
             Button(
                 onClick = onOpenGitHub, colors = ButtonDefaults.buttonColors(

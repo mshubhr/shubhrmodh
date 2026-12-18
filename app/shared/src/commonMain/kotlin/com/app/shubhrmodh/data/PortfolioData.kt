@@ -6,6 +6,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.DrawableResource
 
+import shubhrmodh.app.shared.generated.resources.Res
+import shubhrmodh.app.shared.generated.resources.shopflow_cart
+import shubhrmodh.app.shared.generated.resources.shopflow_catalog
+import shubhrmodh.app.shared.generated.resources.shopflow_details
+
 typealias ContactInfo = com.app.shubhrmodh.core.ContactInfo
 typealias ExperienceItem = com.app.shubhrmodh.core.ExperienceItem
 typealias SkillCategory = com.app.shubhrmodh.core.SkillCategory
@@ -69,12 +74,27 @@ object PortfolioRepository {
     val achievements: List<AchievementItem> get() = CoreRepository.achievements
     val skillCategories: List<SkillCategory> get() = CoreRepository.skillCategories
 
-    val projects: List<ProjectItem> = CoreRepository.projects.map { ProjectItem.fromCore(it) }
+    private fun getScreenshotsForProject(projectName: String): List<DrawableResource> {
+        return when (projectName) {
+            "ShopFlow" -> listOf(
+                Res.drawable.shopflow_catalog,
+                Res.drawable.shopflow_details,
+                Res.drawable.shopflow_cart
+            )
+            else -> emptyList()
+        }
+    }
+
+    val projects: List<ProjectItem> = CoreRepository.projects.map {
+        ProjectItem.fromCore(it, screenshots = getScreenshotsForProject(it.name))
+    }
 
     fun observeContact(): Flow<ContactInfo> = CoreRepository.observeContact()
     fun observeExperiences(): Flow<List<ExperienceItem>> = CoreRepository.observeExperiences()
     fun observeProjects(): Flow<List<ProjectItem>> =
         CoreRepository.observeProjects().map { coreList ->
-            coreList.map { ProjectItem.fromCore(it) }
+            coreList.map {
+                ProjectItem.fromCore(it, screenshots = getScreenshotsForProject(it.name))
+            }
         }
 }
