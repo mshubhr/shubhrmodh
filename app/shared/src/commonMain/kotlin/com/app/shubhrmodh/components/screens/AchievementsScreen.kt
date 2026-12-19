@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -29,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.motion.MotionCollapsingHeader
+import com.app.shubhrmodh.components.motion.MotionGoldenLightCard
 import com.app.shubhrmodh.data.PortfolioRepository
 import com.app.shubhrmodh.theme.AndroidCardDark
 import com.app.shubhrmodh.theme.AndroidDarkBg
@@ -66,12 +66,8 @@ fun AchievementsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             achievements.forEach { (title, project, description) ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
-                    colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
-                    shape = RoundedCornerShape(20.dp),
+                MotionGoldenLightCard(
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Row(

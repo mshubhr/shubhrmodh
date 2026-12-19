@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import com.app.shubhrmodh.assistant.AssistantActionTarget
 import com.app.shubhrmodh.components.CustomIcons
 import com.app.shubhrmodh.components.assistant.PortfolioAssistantModal
+import com.app.shubhrmodh.components.motion.GoldAccentBright
+import com.app.shubhrmodh.components.motion.MotionGoldenLightCard
 import com.app.shubhrmodh.components.motion.hoverScale
 import com.app.shubhrmodh.components.motion.pressScale
 import com.app.shubhrmodh.data.PortfolioRepository
@@ -220,7 +222,67 @@ fun AndroidHomeScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Interactive Motion-Responsive Golden Light Sheen Widget
+                MotionGoldenLightCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { onNavigate(NavKey.Achievements) }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Color(0x33D4AF37))
+                                    .border(1.dp, Color(0xFFD4AF37), RoundedCornerShape(12.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = CustomIcons.Trophy,
+                                    contentDescription = null,
+                                    tint = GoldAccentBright,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            Column {
+                                Text(
+                                    text = "MOTION GOLDEN LIGHT",
+                                    color = GoldAccentBright,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.2.sp
+                                )
+                                Text(
+                                    text = "Tilt phone to interact with sheen",
+                                    color = PureWhite,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
+
+                        Icon(
+                            imageVector = CustomIcons.ArrowRight,
+                            contentDescription = "View Honors",
+                            tint = GoldAccentBright,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
 
                 val appList = remember(contact) {
                     listOf(

@@ -252,7 +252,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             isPrivate = false,
             number = "02",
             testCoverage = "Cross-platform KMP Common Tests - 100% Pass",
-            architectureDiagramUrl = "https://raw.githubusercontent.com/mshubhr/FieldSync/main/docs/architecture.png",
+            architectureDiagramUrl = "https://github.com/mshubhr/FieldSync#architecture",
             screenshots = emptyList()
         ), CoreProjectItem(
             name = "VideoApp",
