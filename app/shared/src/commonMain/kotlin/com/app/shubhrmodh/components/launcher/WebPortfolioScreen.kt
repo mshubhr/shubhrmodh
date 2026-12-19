@@ -65,6 +65,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -1245,8 +1246,8 @@ private fun ProjectAppPreview(
                     screenshots = project.screenshots, projectName = project.name
                 )
             } else {
-                NoScreenshotPlaceholderContent(
-                    projectName = project.name
+                ProjectSystemSpecPreview(
+                    project = project
                 )
             }
         }
@@ -1313,39 +1314,87 @@ private fun RealProjectScreenshotsContent(
 }
 
 @Composable
-private fun NoScreenshotPlaceholderContent(
-    projectName: String
+private fun ProjectSystemSpecPreview(
+    project: ProjectItem
 ) {
     Box(
-        modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center
+        modifier = Modifier.fillMaxSize().background(Color(0xFF090D0B)).padding(12.dp),
+        contentAlignment = Alignment.Center
     ) {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .background(Color(0xFF111714))
+                .border(1.dp, Color(0xFF1E2A22), RoundedCornerShape(8.dp))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Icon(
-                imageVector = CustomIcons.Code,
-                contentDescription = null,
-                tint = AndroidGreenAccent.copy(alpha = 0.7f),
-                modifier = Modifier.size(28.dp)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFEF4444)))
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFF59E0B)))
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(AndroidGreenAccent))
+                }
+                Text(
+                    text = "bash ~ ${project.name.lowercase()}",
+                    color = AndroidSoftGrey,
+                    fontSize = 9.sp,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+
             Text(
-                text = projectName,
-                color = AndroidTextWhite,
-                fontSize = 13.sp,
+                text = "$ ./verify --arch",
+                color = AndroidGreenAccent,
+                fontSize = 11.sp,
+                fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Bold
             )
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                project.highlights.take(3).forEach { item ->
+                    Row(
+                        verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "✔",
+                            color = AndroidGreenAccent,
+                            fontSize = 10.sp,
+                            fontFamily = FontFamily.Monospace
+                        )
+                        Text(
+                            text = item,
+                            color = AndroidTextWhite,
+                            fontSize = 10.sp,
+                            lineHeight = 14.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+            }
+
             Box(
-                modifier = Modifier.clip(RoundedCornerShape(4.dp))
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
                     .background(AndroidGreenDarkContainer)
-                    .border(1.dp, AndroidGreenAccent.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
+                    .border(1.dp, AndroidGreenAccent.copy(alpha = 0.4f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
                 Text(
-                    text = "Screenshots Pending",
+                    text = "ARCHITECTURE & TECH SPEC",
                     color = AndroidGreenAccent,
                     fontSize = 9.sp,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Monospace
                 )
             }
         }
@@ -1410,7 +1459,7 @@ private fun ExperienceCard(item: ExperienceItem) {
                         color = AndroidGreenAccent,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                        fontFamily = FontFamily.Monospace
                     )
                 }
             }
