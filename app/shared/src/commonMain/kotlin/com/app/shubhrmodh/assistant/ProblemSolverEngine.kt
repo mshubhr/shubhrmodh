@@ -7,16 +7,11 @@ import kotlinx.coroutines.flow.flow
 
 object ProblemSolverEngine {
 
-    /**
-     * Executes the multi-stage reasoning pipeline, emitting progress updates
-     * through each stage of problem solving.
-     */
     fun analyzeProblem(
         submission: ProblemSubmission
     ): Flow<ProblemResolutionPlan> = flow {
         val problemId = submission.id.ifBlank { "prob_${submission.timestampMs}" }
 
-        // Stage 1: Framing
         emit(
             ProblemResolutionPlan(
                 problemId = problemId,
@@ -34,7 +29,6 @@ object ProblemSolverEngine {
 
         val framing = generateFraming(submission)
 
-        // Stage 2: Decomposing
         emit(
             ProblemResolutionPlan(
                 problemId = problemId,
@@ -49,7 +43,6 @@ object ProblemSolverEngine {
 
         val steps = generateDecomposedSteps(submission, framing)
 
-        // Stage 3: Evaluating Options
         emit(
             ProblemResolutionPlan(
                 problemId = problemId,
@@ -62,7 +55,6 @@ object ProblemSolverEngine {
         )
         delay(500)
 
-        // Stage 4: Synthesizing Action Plan
         val actionItems = generateActionItems(submission, framing, steps)
         emit(
             ProblemResolutionPlan(
@@ -76,7 +68,6 @@ object ProblemSolverEngine {
         )
         delay(400)
 
-        // Stage 5: Completed
         val execSummary = generateExecutiveSummary(submission, framing, steps, actionItems)
         emit(
             ProblemResolutionPlan(
@@ -90,9 +81,6 @@ object ProblemSolverEngine {
         )
     }
 
-    /**
-     * Recalculates the action items if the user toggles a selected solution option for a step.
-     */
     fun updateSelectedOption(
         currentPlan: ProblemResolutionPlan,
         stepNumber: Int,
@@ -266,7 +254,6 @@ object ProblemSolverEngine {
                         title = "Step 1: Implement ${selectedOpt?.title ?: "Input Contracts"}",
                         detailedInstructions = "Define strongly typed input/output data structures matching the objective: ${step.objective}",
                         codeSnippet = """
-                            // Kotlin Multiplatform Sealed Contract
                             sealed interface ProblemResult<out T> {
                                 data class Success<T>(val data: T) : ProblemResult<T>
                                 data class Error(val message: String, val cause: Throwable? = null) : ProblemResult<Nothing>

@@ -29,7 +29,7 @@ actual fun rememberDeviceOrientationAsState(): State<DeviceTilt> {
         val orientationAngles = FloatArray(3)
         var smoothedPitch = 0f
         var smoothedRoll = 0f
-        val alpha = 0.15f // Low-pass filter smoothing coefficient
+        val alpha = 0.15f
 
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent?) {
@@ -37,12 +37,9 @@ actual fun rememberDeviceOrientationAsState(): State<DeviceTilt> {
                     SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
                     SensorManager.getOrientation(rotationMatrix, orientationAngles)
 
-                    // orientationAngles[1] = Pitch (-PI/2 to PI/2)
-                    // orientationAngles[2] = Roll (-PI to PI)
                     val rawPitch = (orientationAngles[1] / (Math.PI.toFloat() / 2f)).coerceIn(-1f, 1f)
                     val rawRoll = (orientationAngles[2] / (Math.PI.toFloat() / 2f)).coerceIn(-1f, 1f)
 
-                    // Low-pass filter to eliminate micro-hand jitter
                     smoothedPitch += alpha * (rawPitch - smoothedPitch)
                     smoothedRoll += alpha * (rawRoll - smoothedRoll)
 

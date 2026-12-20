@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -89,10 +92,10 @@ fun ChatScreen(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
-            // Header Bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .statusBarsPadding()
                     .background(AndroidCardDark)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -153,7 +156,6 @@ fun ChatScreen(
                     .background(AndroidBorderDark)
             )
 
-            // Main Chat Area
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -198,7 +200,6 @@ fun ChatScreen(
                     }
                 }
 
-                // Room Selector Overlay Drawer
                 androidx.compose.animation.AnimatedVisibility(
                     visible = showRoomSelector,
                     enter = fadeIn(),
@@ -247,10 +248,11 @@ fun ChatScreen(
                 }
             }
 
-            // Bottom Input Bar
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .imePadding()
                     .background(AndroidCardDark)
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {

@@ -48,7 +48,7 @@ data class SolutionOption(
     val pros: List<String>,
     val cons: List<String>,
     val complexity: String,
-    val confidenceScore: Float // Range: 0.0 to 1.0
+    val confidenceScore: Float,
 )
 
 @Serializable

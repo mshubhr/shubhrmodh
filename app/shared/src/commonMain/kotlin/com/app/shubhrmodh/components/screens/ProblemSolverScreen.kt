@@ -98,7 +98,6 @@ fun ProblemSolverScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Category Chips Row
             Text(
                 text = "PROBLEM DOMAIN CATEGORY",
                 style = MaterialTheme.typography.labelSmall.copy(
@@ -137,7 +136,6 @@ fun ProblemSolverScreen(
                 }
             }
 
-            // Input Card
             Card(
                 colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
                 border = CardDefaults.outlinedCardBorder().copy(brush = androidx.compose.ui.graphics.SolidColor(AndroidBorderDark)),
@@ -201,7 +199,6 @@ fun ProblemSolverScreen(
                         singleLine = true
                     )
 
-                    // Quick Presets
                     Text(
                         text = "Quick Presets:",
                         style = MaterialTheme.typography.labelSmall.copy(color = AndroidSoftGrey)
@@ -261,7 +258,6 @@ fun ProblemSolverScreen(
                 }
             }
 
-            // Reasoning Progress Stage Indicator
             currentPlan?.let { plan ->
                 Card(
                     colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
@@ -309,7 +305,6 @@ fun ProblemSolverScreen(
                             style = MaterialTheme.typography.bodyMedium.copy(color = AndroidTextWhite)
                         )
 
-                        // Problem Framing Summary
                         if (plan.framing.summary.isNotBlank()) {
                             Box(
                                 modifier = Modifier
@@ -356,7 +351,6 @@ fun ProblemSolverScreen(
                     }
                 }
 
-                // Decomposed Steps & Solution Options Accordion
                 if (plan.steps.isNotEmpty()) {
                     Text(
                         text = "DECOMPOSED SUB-PROBLEMS & REASONING",
@@ -553,7 +547,6 @@ fun ProblemSolverScreen(
                     }
                 }
 
-                // Actionable Resolution Plan Checklist
                 if (plan.actionItems.isNotEmpty()) {
                     Text(
                         text = "ACTIONABLE RESOLUTION CHECKLIST",

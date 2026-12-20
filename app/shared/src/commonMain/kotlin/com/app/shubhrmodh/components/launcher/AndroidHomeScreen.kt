@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -75,12 +77,13 @@ fun AndroidHomeScreen(
     val coroutineScope = rememberCoroutineScope()
     var showAiModal by remember { mutableStateOf(false) }
 
-    Box(modifier = modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize().navigationBarsPadding()) {
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color(0xF0070A0F))
+                .statusBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -224,7 +227,6 @@ fun AndroidHomeScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Interactive Motion-Responsive Golden Light Sheen Widget
                 MotionGoldenLightCard(
                     modifier = Modifier
                         .fillMaxWidth()

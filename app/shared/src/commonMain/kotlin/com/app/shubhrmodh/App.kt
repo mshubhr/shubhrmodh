@@ -24,7 +24,7 @@ import com.app.shubhrmodh.theme.PureBlack
 @Composable
 @Preview
 fun App(
-    initialKey: NavKey = NavKey.WebPortfolio,
+    initialKey: NavKey = NavKey.Home,
 ) {
     PortfolioTheme {
         val backStack = rememberNav3BackStack(initial = initialKey)

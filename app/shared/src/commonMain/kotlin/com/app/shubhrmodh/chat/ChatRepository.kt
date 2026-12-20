@@ -142,7 +142,6 @@ class ChatRepository private constructor() {
 
     fun selectRoom(room: ChatRoom) {
         _selectedRoom.value = room
-        // Clear unread count for selected room
         val updatedRooms = _rooms.value.map {
             if (it.id == room.id) it.copy(unreadCount = 0) else it
         }

@@ -33,7 +33,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-// Metallic Gold Color Palette
 val GoldBaseDark = Color(0xFF0F0E0D)
 val GoldSurfaceDark = Color(0xFF191714)
 val GoldAccentDeep = Color(0xFF7A5C28)
@@ -41,11 +40,6 @@ val GoldAccentMid = Color(0xFFD4AF37)
 val GoldAccentBright = Color(0xFFFFF7DB)
 val GoldBorderAccent = Color(0xFFE5C158)
 
-/**
- * Modifier that applies a motion-responsive interactive golden light sheen.
- * Reacts to physical device rotation/tilt on Android (via TYPE_ROTATION_VECTOR)
- * and touch/drag gestures on non-sensor or web targets.
- */
 fun Modifier.motionGoldenLightSheen(
     shape: Shape = RoundedCornerShape(20.dp),
     baseColor: Color = GoldSurfaceDark,
@@ -58,7 +52,6 @@ fun Modifier.motionGoldenLightSheen(
     val effectivePitch = if (tiltState.isAvailable) tiltState.pitch else dragPitch
     val effectiveRoll = if (tiltState.isAvailable) tiltState.roll else dragRoll
 
-    // Physics-based spring animation for buttery-smooth light response
     val animPitch by animateFloatAsState(
         targetValue = effectivePitch,
         animationSpec = spring(
@@ -123,7 +116,7 @@ fun Modifier.motionGoldenLightSheen(
                     GoldBaseDark,
                     GoldAccentDeep.copy(alpha = 0.15f),
                     GoldAccentMid.copy(alpha = 0.45f + 0.35f * tiltMagnitude),
-                    GoldAccentBright.copy(alpha = 0.95f), // High-intensity metallic sheen beam
+                    GoldAccentBright.copy(alpha = 0.95f),
                     GoldAccentMid.copy(alpha = 0.45f + 0.35f * tiltMagnitude),
                     GoldAccentDeep.copy(alpha = 0.15f),
                     GoldBaseDark,
@@ -140,9 +133,6 @@ fun Modifier.motionGoldenLightSheen(
         }
 }
 
-/**
- * High-level Card component wrapped in the Motion-Responsive Golden Light layer.
- */
 @Composable
 fun MotionGoldenLightCard(
     modifier: Modifier = Modifier,
