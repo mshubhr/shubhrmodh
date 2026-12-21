@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.map
 import org.jetbrains.compose.resources.DrawableResource
 
 import shubhrmodh.app.shared.generated.resources.Res
+import shubhrmodh.app.shared.generated.resources.fieldsync_logo
+import shubhrmodh.app.shared.generated.resources.fieldsync_screenshot
 import shubhrmodh.app.shared.generated.resources.shopflow_cart
 import shubhrmodh.app.shared.generated.resources.shopflow_catalog
 import shubhrmodh.app.shared.generated.resources.shopflow_details
@@ -80,6 +82,10 @@ object PortfolioRepository {
                 Res.drawable.shopflow_catalog,
                 Res.drawable.shopflow_details,
                 Res.drawable.shopflow_cart
+            )
+            "FieldSync" -> listOf(
+                Res.drawable.fieldsync_screenshot,
+                Res.drawable.fieldsync_logo
             )
             else -> emptyList()
         }
