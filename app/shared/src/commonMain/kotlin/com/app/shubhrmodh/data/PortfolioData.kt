@@ -92,12 +92,8 @@ object PortfolioRepository {
             )
             "FieldSync" -> listOf(
                 Res.drawable.fs_onboarding,
-                Res.drawable.fs_signin,
-                Res.drawable.fs_signup,
                 Res.drawable.fs_dashboard,
-                Res.drawable.fs_sync_lab,
                 Res.drawable.fs_profile,
-                Res.drawable.fs_dashboard_desktop
             )
             else -> emptyList()
         }
