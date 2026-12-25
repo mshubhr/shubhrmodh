@@ -9,6 +9,13 @@ import org.jetbrains.compose.resources.DrawableResource
 import shubhrmodh.app.shared.generated.resources.Res
 import shubhrmodh.app.shared.generated.resources.fieldsync_logo
 import shubhrmodh.app.shared.generated.resources.fieldsync_screenshot
+import shubhrmodh.app.shared.generated.resources.fs_dashboard
+import shubhrmodh.app.shared.generated.resources.fs_dashboard_desktop
+import shubhrmodh.app.shared.generated.resources.fs_onboarding
+import shubhrmodh.app.shared.generated.resources.fs_profile
+import shubhrmodh.app.shared.generated.resources.fs_signin
+import shubhrmodh.app.shared.generated.resources.fs_signup
+import shubhrmodh.app.shared.generated.resources.fs_sync_lab
 import shubhrmodh.app.shared.generated.resources.shopflow_cart
 import shubhrmodh.app.shared.generated.resources.shopflow_catalog
 import shubhrmodh.app.shared.generated.resources.shopflow_details
@@ -84,8 +91,13 @@ object PortfolioRepository {
                 Res.drawable.shopflow_cart
             )
             "FieldSync" -> listOf(
-                Res.drawable.fieldsync_screenshot,
-                Res.drawable.fieldsync_logo
+                Res.drawable.fs_onboarding,
+                Res.drawable.fs_signin,
+                Res.drawable.fs_signup,
+                Res.drawable.fs_dashboard,
+                Res.drawable.fs_sync_lab,
+                Res.drawable.fs_profile,
+                Res.drawable.fs_dashboard_desktop
             )
             else -> emptyList()
         }
