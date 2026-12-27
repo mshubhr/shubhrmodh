@@ -19,6 +19,10 @@ import shubhrmodh.app.shared.generated.resources.fs_sync_lab
 import shubhrmodh.app.shared.generated.resources.shopflow_cart
 import shubhrmodh.app.shared.generated.resources.shopflow_catalog
 import shubhrmodh.app.shared.generated.resources.shopflow_details
+import shubhrmodh.app.shared.generated.resources.videoapp_logo
+import shubhrmodh.app.shared.generated.resources.videoapp_thumb1
+import shubhrmodh.app.shared.generated.resources.videoapp_thumb2
+import shubhrmodh.app.shared.generated.resources.videoapp_thumb3
 
 typealias ContactInfo = com.app.shubhrmodh.core.ContactInfo
 typealias ExperienceItem = com.app.shubhrmodh.core.ExperienceItem
@@ -94,6 +98,12 @@ object PortfolioRepository {
                 Res.drawable.fs_onboarding,
                 Res.drawable.fs_dashboard,
                 Res.drawable.fs_profile,
+            )
+            "VideoApp" -> listOf(
+                Res.drawable.videoapp_thumb1,
+                Res.drawable.videoapp_thumb2,
+                Res.drawable.videoapp_thumb3,
+                Res.drawable.videoapp_logo
             )
             else -> emptyList()
         }
