@@ -21,11 +21,10 @@ class PortfolioUnitTest {
 
         val projects = PortfolioRepository.projects
         assertTrue(projects.isNotEmpty(), "Projects should not be empty")
-        assertEquals(4, projects.size)
+        assertEquals(3, projects.size)
         assertTrue(projects.any { it.name == "ShopFlow" })
         assertTrue(projects.any { it.name == "FieldSync" })
         assertTrue(projects.any { it.name == "VideoApp" })
-        assertTrue(projects.any { it.name == "Clink" })
 
         val experiences = PortfolioRepository.experiences
         assertTrue(experiences.isNotEmpty(), "Experiences should not be empty")

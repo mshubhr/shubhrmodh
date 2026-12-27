@@ -283,32 +283,6 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             testCoverage = "Go HTTP Handler & Database Query Unit Tests",
             architectureDiagramUrl = "https://github.com/mshubhr/videoApp-Go/blob/main/docs/architecture.md",
             screenshots = emptyList()
-        ), CoreProjectItem(
-            name = "Clink",
-            date = "Jan 2026",
-            subtitle = "Mobile App with FastAPI Backend",
-            category = "MOBILE / FASTAPI BACKEND",
-            description = "Backend service and mobile client engineered with FastAPI async coroutines and Dart/Flutter state management.",
-            problem = "Synchronous Flask backend suffered from request blocking under heavy concurrent user traffic.",
-            contribution = "Migrated legacy synchronous WSGI (Flask) backend to asynchronous ASGI (FastAPI) utilizing non-blocking async I/O coroutines, paired with a reactive mobile client.",
-            outcome = "Enhanced backend request concurrency and throughput capacity through asynchronous I/O request handling.",
-            bullets = listOf(
-                "Migrated legacy Python backend from Flask to FastAPI for async I/O concurrency.",
-                "Dynamic mobile interface in Dart with reactive state management and cached RESTful HTTP requests.",
-                "Structured OpenAPI documentation and robust request validation middleware."
-            ),
-            highlights = listOf(
-                "FastAPI asynchronous backend with Python",
-                "Flutter mobile client written in Dart",
-                "Asynchronous I/O migration for high-concurrency requests"
-            ),
-            tags = listOf("Flutter", "Dart", "Python", "FastAPI", "AsyncIO", "REST APIs"),
-            githubUrl = "https://github.com/mshubhr",
-            isPrivate = true,
-            number = "04",
-            testCoverage = "FastAPI Async Integration Tests",
-            architectureDiagramUrl = "https://github.com/mshubhr",
-            screenshots = emptyList()
         )
     )
 
