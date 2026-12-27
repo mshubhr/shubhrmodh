@@ -100,9 +100,6 @@ object PortfolioRepository {
                 Res.drawable.fs_profile,
             )
             "VideoApp" -> listOf(
-                Res.drawable.videoapp_thumb1,
-                Res.drawable.videoapp_thumb2,
-                Res.drawable.videoapp_thumb3,
                 Res.drawable.videoapp_logo
             )
             else -> emptyList()

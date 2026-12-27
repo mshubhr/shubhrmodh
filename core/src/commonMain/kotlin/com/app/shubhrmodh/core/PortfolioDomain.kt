@@ -273,12 +273,13 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
                 "Adaptive ExoPlayer Media3 video streaming API",
                 "Clean database migrations & query connection pooling"
             ),
-            tags = listOf("Go", "PostgreSQL", "ExoPlayer Media3", "REST APIs", "Kotlin", "Docker"),
-            githubUrl = "https://github.com/mshubhr",
-            isPrivate = true,
+            tags = listOf("Go", "Gin", "PostgreSQL", "ExoPlayer Media3", "REST APIs", "Kotlin", "Docker"),
+            githubUrl = "https://github.com/mshubhr/videoApp",
+            demoUrl = "https://github.com/mshubhr/videoApp",
+            isPrivate = false,
             number = "03",
             testCoverage = "Go HTTP Handler & Database Query Unit Tests",
-            architectureDiagramUrl = "https://github.com/mshubhr",
+            architectureDiagramUrl = "https://github.com/mshubhr/videoApp#architecture",
             screenshots = emptyList()
         ), CoreProjectItem(
             name = "Clink",
