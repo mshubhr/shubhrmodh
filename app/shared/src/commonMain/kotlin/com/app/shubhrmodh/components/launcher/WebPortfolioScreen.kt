@@ -878,7 +878,11 @@ private fun ProjectCard(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(
-                                    text = if (project.name == "FieldSync") "Live Web App (Wasm)" else "Live Demo",
+                                    text = when (project.name) {
+                                        "FieldSync" -> "Live Web App (Wasm)"
+                                        "VideoApp" -> "Go Backend Demo"
+                                        else -> "Live Demo"
+                                    },
                                     color = if (isDemoHovered) AndroidGreenAccent else AndroidTextWhite,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold

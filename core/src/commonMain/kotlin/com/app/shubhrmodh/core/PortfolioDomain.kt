@@ -276,12 +276,12 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
                 "Clean database migrations & query connection pooling"
             ),
             tags = listOf("Go", "Gin", "PostgreSQL", "ExoPlayer Media3", "REST APIs", "Kotlin", "Docker"),
-            githubUrl = "https://github.com/mshubhr/videoApp",
-            demoUrl = "https://github.com/mshubhr/videoApp",
+            githubUrl = "https://github.com/mshubhr/VideoApp",
+            demoUrl = "https://github.com/mshubhr/videoApp-Go",
             isPrivate = false,
             number = "03",
             testCoverage = "Go HTTP Handler & Database Query Unit Tests",
-            architectureDiagramUrl = "https://github.com/mshubhr/videoApp#architecture",
+            architectureDiagramUrl = "https://github.com/mshubhr/videoApp-Go#architecture",
             screenshots = emptyList()
         ), CoreProjectItem(
             name = "Clink",
