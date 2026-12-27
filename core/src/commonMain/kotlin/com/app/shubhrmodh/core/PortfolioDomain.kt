@@ -281,7 +281,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
             isPrivate = false,
             number = "03",
             testCoverage = "Go HTTP Handler & Database Query Unit Tests",
-            architectureDiagramUrl = "https://github.com/mshubhr/videoApp-Go#architecture",
+            architectureDiagramUrl = "https://github.com/mshubhr/videoApp-Go/blob/main/docs/architecture.md",
             screenshots = emptyList()
         ), CoreProjectItem(
             name = "Clink",
