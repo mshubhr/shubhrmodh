@@ -174,7 +174,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
         AchievementItem(
             title = "Grand Finale Winner",
             project = "Parivartan — NFT Marketplace for Cultural Artifacts",
-            description = "Won the grand finale of Azadi ka Amrit Mahotsav Hackathon 2022 out of 2000+ teams across Gujarat. Funded under SSIP 2.0 (Student Startup and Innovation Policy) by the Government of Gujarat.",
+            description = "Won the grand finale of Azadi ka Amrit Mahotsav Hackathon 2022 out of 2000+ teams across Gujarat. Funded under SSIP 2.0 by the Government of Gujarat.",
             tag = "SSIP 2.0 Funded"
         )
     )
@@ -330,7 +330,7 @@ class DefaultPortfolioDataSource : PortfolioDataSource {
                 "R8 / ProGuard Keep Rules",
                 "Perfetto & Profiling",
                 "JUnit & Espresso",
-                "Git & GitLab",
+                "Git",
                 "Gradle Kotlin DSL",
                 "Python & FastAPI"
             )

@@ -1,6 +1,5 @@
 package com.app.shubhrmodh.components.launcher
 
-import com.app.shubhrmodh.getCurrentTimeString
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateColorAsState
@@ -25,17 +24,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -89,6 +83,7 @@ import com.app.shubhrmodh.data.ExperienceItem
 import com.app.shubhrmodh.data.PortfolioRepository
 import com.app.shubhrmodh.data.ProjectItem
 import com.app.shubhrmodh.data.SkillCategory
+import com.app.shubhrmodh.getCurrentTimeString
 import com.app.shubhrmodh.prefersReducedMotion
 import com.app.shubhrmodh.theme.AndroidBorderDark
 import com.app.shubhrmodh.theme.AndroidCardDark
@@ -136,8 +131,7 @@ fun WebPortfolioScreen(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             PortfolioNav(
-                activeSection = activeSection,
-                onSelect = goTo
+                activeSection = activeSection, onSelect = goTo
             )
             LazyColumn(
                 state = state,
@@ -146,8 +140,10 @@ fun WebPortfolioScreen(
             ) {
                 item(key = "hero") {
                     HeroSection(
-                        reduceMotion = reduceMotion
-                    )
+                        reduceMotion = reduceMotion,
+                        onOpenAiModal = { showAiModal = true },
+                        onOpenCompanyModal = { showCompanyModal = true },
+                        onExploreWork = { goTo(PortfolioSection.SelectedWork) })
                 }
                 item(key = "projects") {
                     SelectedWorkSection(
@@ -188,13 +184,12 @@ fun WebPortfolioScreen(
 
 @Composable
 private fun PortfolioNav(
-    activeSection: PortfolioSection,
-    onSelect: (PortfolioSection) -> Unit
+    activeSection: PortfolioSection, onSelect: (PortfolioSection) -> Unit
 ) {
     BoxWithConstraints(
         Modifier.fillMaxWidth().background(AndroidDarkBg)
     ) {
-        val compact = maxWidth < 680.dp
+        val compact = maxWidth < 760.dp
         Row(
             modifier = Modifier.fillMaxWidth().padding(
                 horizontal = if (compact) 20.dp else 56.dp, vertical = 18.dp
@@ -482,16 +477,15 @@ private fun StyledTextInput(
 }
 
 private val HERO_TECH_STACK = listOf(
-    "Kotlin",
-    "Jetpack Compose",
-    "Kotlin Multiplatform",
-    "Navigation 3",
-    "MVVM & Clean Architecture"
+    "Kotlin", "Jetpack Compose", "Kotlin Multiplatform", "Navigation 3", "MVVM & Clean Architecture"
 )
 
 @Composable
 private fun HeroSection(
-    reduceMotion: Boolean
+    reduceMotion: Boolean,
+    onOpenAiModal: () -> Unit,
+    onOpenCompanyModal: () -> Unit,
+    onExploreWork: () -> Unit
 ) {
     BoxWithConstraints(
         Modifier.fillMaxWidth().background(AndroidDarkBg)
@@ -775,12 +769,59 @@ private fun PrimaryButton(
 }
 
 @Composable
+private fun SecondaryButton(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    onClick: () -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
+    val borderColor by animateColorAsState(
+        targetValue = if (isHovered) AndroidGreenAccent else AndroidBorderDark,
+        animationSpec = tween(durationMillis = 180),
+        label = "SecondaryBtnBorder"
+    )
+    val bgColor by animateColorAsState(
+        targetValue = if (isHovered) AndroidGreenDarkContainer else AndroidCardDark,
+        animationSpec = tween(durationMillis = 180),
+        label = "SecondaryBtnBg"
+    )
+
+    Row(
+        modifier = Modifier.hoverScale(isHovered, scale = 1.03f).pressScale(interactionSource)
+            .clip(RoundedCornerShape(8.dp)).background(bgColor)
+            .border(1.dp, borderColor, RoundedCornerShape(8.dp)).clickable(
+                role = Role.Button,
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            ).padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = label,
+            color = if (isHovered) AndroidGreenAccent else AndroidTextWhite,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold
+        )
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (isHovered) AndroidGreenAccent else AndroidTextWhite,
+                modifier = Modifier.size(15.dp)
+            )
+        }
+    }
+}
+
+@Composable
 private fun SelectedWorkSection(
     projects: List<ProjectItem>, reduceMotion: Boolean, openUri: (String) -> Unit
 ) {
     SectionContainer(
-        eyebrow = "01 — FEATURED ENGINEERING PROJECTS",
-        title = "Mobile apps."
+        eyebrow = "01 — FEATURED ENGINEERING PROJECTS", title = "Mobile apps."
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
             projects.forEachIndexed { index, project ->
@@ -1045,7 +1086,7 @@ private fun ProjectCard(
                                             verticalAlignment = Alignment.Top
                                         ) {
                                             Text(
-                                                "✓",
+                                                "•",
                                                 color = AndroidGreenAccent,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold
@@ -1154,7 +1195,7 @@ private fun ProjectCard(
                                         verticalAlignment = Alignment.Top
                                     ) {
                                         Text(
-                                            "✓",
+                                            "•",
                                             color = AndroidGreenAccent,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold
@@ -1296,7 +1337,8 @@ private fun RealProjectScreenshotsContent(
                         painter = painterResource(screenshots[page]),
                         contentDescription = "$projectName Screenshot ${page + 1}",
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(6.dp))
+                        modifier = Modifier.fillMaxSize().padding(4.dp)
+                            .clip(RoundedCornerShape(6.dp))
                     )
                 }
             }
@@ -1332,12 +1374,9 @@ private fun ProjectSystemSpecPreview(
         contentAlignment = Alignment.Center
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFF111714))
-                .border(1.dp, Color(0xFF1E2A22), RoundedCornerShape(8.dp))
-                .padding(12.dp),
+                .border(1.dp, Color(0xFF1E2A22), RoundedCornerShape(8.dp)).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
@@ -1349,9 +1388,18 @@ private fun ProjectSystemSpecPreview(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFEF4444)))
-                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFFF59E0B)))
-                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(AndroidGreenAccent))
+                    Box(
+                        modifier = Modifier.size(6.dp).clip(CircleShape)
+                            .background(Color(0xFFEF4444))
+                    )
+                    Box(
+                        modifier = Modifier.size(6.dp).clip(CircleShape)
+                            .background(Color(0xFFF59E0B))
+                    )
+                    Box(
+                        modifier = Modifier.size(6.dp).clip(CircleShape)
+                            .background(AndroidGreenAccent)
+                    )
                 }
                 Text(
                     text = "bash ~ ${project.name.lowercase()}",
@@ -1376,7 +1424,7 @@ private fun ProjectSystemSpecPreview(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "✔",
+                            text = "•",
                             color = AndroidGreenAccent,
                             fontSize = 10.sp,
                             fontFamily = FontFamily.Monospace
@@ -1393,8 +1441,7 @@ private fun ProjectSystemSpecPreview(
             }
 
             Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
+                modifier = Modifier.clip(RoundedCornerShape(4.dp))
                     .background(AndroidGreenDarkContainer)
                     .border(1.dp, AndroidGreenAccent.copy(alpha = 0.4f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -1428,8 +1475,7 @@ private fun ExperienceSection() {
 @Composable
 private fun ExperienceCard(item: ExperienceItem) {
     Card(
-        modifier = Modifier.fillMaxWidth()
-            .border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
+        modifier = Modifier.fillMaxWidth().border(1.dp, BorderWhiteBold, RoundedCornerShape(20.dp)),
         colors = CardDefaults.cardColors(containerColor = AndroidCardDark),
         shape = RoundedCornerShape(20.dp)
     ) {
@@ -1458,8 +1504,7 @@ private fun ExperienceCard(item: ExperienceItem) {
                     )
                 }
                 Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp))
                         .background(AndroidGreenDarkContainer)
                         .border(1.dp, AndroidGreenAccent, RoundedCornerShape(8.dp))
                         .padding(horizontal = 10.dp, vertical = 5.dp)
@@ -1481,7 +1526,7 @@ private fun ExperienceCard(item: ExperienceItem) {
                         verticalAlignment = Alignment.Top
                     ) {
                         Text(
-                            "⚡",
+                            "•",
                             color = AndroidGreenAccent,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(top = 3.dp)
@@ -1775,12 +1820,9 @@ private fun ContactCard(
             )
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
                     .background(AndroidCardInner)
-                    .border(1.dp, AndroidBorderDark, RoundedCornerShape(8.dp))
-                    .padding(14.dp),
+                    .border(1.dp, AndroidBorderDark, RoundedCornerShape(8.dp)).padding(14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
